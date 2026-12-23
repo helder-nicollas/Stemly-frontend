@@ -1,0 +1,19 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px clamp(16px, 5vw, 32px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar a {
+  text-decoration: none;
+}
+
+.topbar-user {
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

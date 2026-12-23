@@ -1,0 +1,162 @@
+import { ApiError } from '../../shared/api'
+
+const SAMPLE_RATE = 44100
+const START_DELAY = 0.05
+const FADE = 0.015
+
+/**
+ * Toca várias faixas em sincronia exata. Quatro <audio> separados se desencontram aos
+ * poucos. Aqui todas as faixas seguem o mesmo relógio, o do AudioContext.
+ */
+export class StemPlayer {
+  duration = 0
+  isPlaying = false
+
+  private context = new AudioContext({ sampleRate: SAMPLE_RATE })
+  private buffers = new Map<string, AudioBuffer>()
+  private gains = new Map<string, GainNode>()
+  private sources: AudioBufferSourceNode[] = []
+  private startedAt = 0
+  private offset = 0
+  private handleEnd = () => {}
+
+  async load(
+    urls: Record<string, string>,
+    signal: AbortSignal,
+    onProgress: (fraction: number) => void,
+  ): Promise<void> {
+    const types = Object.keys(urls)
+    const fractions = types.map(() => 0)
+
+    await Promise.all(
+      types.map(async (type, index) => {
+        const data = await download(urls[type], signal, (fraction) => {
+          fractions[index] = fraction
+          onProgress(fractions.reduce((sum, value) => sum + value, 0) / types.length)
+        })
+        const buffer = await this.context.decodeAudioData(data)
+        signal.throwIfAborted()
+
+        const gain = this.context.createGain()
+        gain.connect(this.context.destination)
+        this.buffers.set(type, buffer)
+        this.gains.set(type, gain)
+        this.duration = Math.max(this.duration, buffer.duration)
+      }),
+    )
+  }
+
+  onEnd(handler: () => void): void {
+    this.handleEnd = handler
+  }
+
+  get currentTime(): number {
+    if (!this.isPlaying) return this.offset
+    const elapsed = Math.max(0, this.context.currentTime - this.startedAt)
+    return Math.min(this.offset + elapsed, this.duration)
+  }
+
+  async play(): Promise<void> {
+    if (this.isPlaying) return
+    // O navegador só libera o som depois de um clique da pessoa.
+    await this.context.resume()
+    this.start()
+  }
+
+  pause(): void {
+    this.offset = this.currentTime
+    this.stop()
+  }
+
+  seek(time: number): void {
+    const wasPlaying = this.isPlaying
+    this.stop()
+    this.offset = Math.min(Math.max(time, 0), this.duration)
+    if (wasPlaying) this.start()
+  }
+
+  setVolume(type: string, volume: number): void {
+    // Uma transição curta evita o estalo de uma mudança brusca de volume.
+    this.gains.get(type)?.gain.setTargetAtTime(volume, this.context.currentTime, FADE)
+  }
+
+  /** Os picos de volume de cada faixa, na mesma escala, para desenhar as ondas. */
+  peaks(count: number): Record<string, number[]> {
+    const all = [...this.buffers].map(([type, buffer]) => [type, findPeaks(buffer, count)] as const)
+    const loudest = Math.max(...all.flatMap(([, peaks]) => peaks), 0.001)
+    return Object.fromEntries(
+      all.map(([type, peaks]) => [type, peaks.map((peak) => peak / loudest)]),
+    )
+  }
+
+  dispose(): void {
+    this.stop()
+    this.buffers.clear()
+    void this.context.close()
+  }
+
+  private start(): void {
+    if (this.isPlaying) return
+    if (this.offset >= this.duration) this.offset = 0
+    this.startedAt = this.context.currentTime + START_DELAY
+    const sources = [...this.buffers].map(([type, buffer]) => {
+      const source = new AudioBufferSourceNode(this.context, { buffer })
+      source.connect(this.gains.get(type)!)
+      source.start(this.startedAt, this.offset)
+      return source
+    })
+    sources[0].onended = () => {
+      // Este evento também dispara no stop(), que troca a lista antes.
+      if (this.sources !== sources) return
+      this.stop()
+      this.offset = 0
+      this.handleEnd()
+    }
+    this.sources = sources
+    this.isPlaying = true
+  }
+
+  private stop(): void {
+    const sources = this.sources
+    this.sources = []
+    this.isPlaying = false
+    for (const source of sources) source.stop()
+  }
+}
+
+async function download(
+  url: string,
+  signal: AbortSignal,
+  onProgress: (fraction: number) => void,
+): Promise<ArrayBuffer> {
+  const response = await fetch(url, { signal })
+  if (!response.ok || !response.body) {
+    throw new ApiError(response.status, {
+      detail: 'Não foi possível carregar as faixas',
+      errors: [],
+    })
+  }
+  const total = Number(response.headers.get('Content-Length'))
+  let received = 0
+  const counter = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({
+    transform(chunk, controller) {
+      received += chunk.length
+      if (total) onProgress(received / total)
+      controller.enqueue(chunk)
+    },
+  })
+  return new Response(response.body.pipeThrough(counter)).arrayBuffer()
+}
+
+function findPeaks(buffer: AudioBuffer, count: number): number[] {
+  const samples = buffer.getChannelData(0)
+  const size = Math.floor(samples.length / count)
+  return Array.from({ length: count }, (_, bar) => {
+    let peak = 0
+    // Olhar 1 a cada 8 amostras já dá o mesmo desenho, bem mais rápido.
+    for (let i = bar * size; i < (bar + 1) * size; i += 8) {
+      peak = Math.max(peak, Math.abs(samples[i]))
+    }
+    return peak
+  })
+}

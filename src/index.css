@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light;
+  --ink: #1b1622;
+  --muted: #655d70;
+  --line: #d9d4e0;
+  --soft: #f1eef5;
+  --danger: #b3261e;
+  --focus: #4a55e0;
+  --vocals: #ff806b;
+  --drums: #ffcb3d;
+  --bass: #82aaff;
+  --other: #58d3a8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.5 'Figtree Variable', system-ui, sans-serif;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 16px clamp(16px, 5vw, 32px) 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

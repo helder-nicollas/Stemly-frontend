@@ -1,0 +1,10 @@
+.message {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #ffe3de;
+}
+
+form .message {
+  margin: 0;
+}

@@ -1,0 +1,137 @@
+.player-heading,
+.player-loading {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 24px max(5vw, 16px);
+}
+
+.player-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.player-heading h1 {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.player-loading progress {
+  width: min(420px, 100%);
+  height: 12px;
+  accent-color: var(--ink);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  background: var(--color);
+  transition: background 0.15s;
+}
+
+.track[data-silent] {
+  background: #dedae4;
+}
+
+.track-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto 44px;
+  align-items: center;
+  align-content: center;
+  gap: 4px 8px;
+  padding: 16px 20px 16px max(5vw, 16px);
+  padding-left: clamp(16px, 5vw, 32px);
+}
+
+.track h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.track a {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  color: var(--ink);
+}
+
+.track input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.wave {
+  position: relative;
+  min-height: 124px;
+  cursor: pointer;
+}
+
+.wave svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--ink);
+  opacity: 0.35;
+}
+
+.wave-played {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+}
+
+.wave-played svg {
+  opacity: 1;
+}
+
+.transport {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 56px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px clamp(16px, 5vw, 32px);
+  background: var(--ink);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.transport input {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: #fff;
+}
+
+.deck :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.transport :focus-visible {
+  outline-color: var(--drums);
+}
+
+@media (max-width: 760px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-controls {
+    padding-block: 10px 0;
+  }
+
+  .wave {
+    min-height: 72px;
+  }
+
+  .transport {
+    gap: 10px;
+  }
+}

@@ -1,0 +1,26 @@
+.input {
+  display: grid;
+  gap: 6px;
+}
+
+.input label {
+  font-weight: 600;
+}
+
+.input input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.input input[aria-invalid] {
+  border-color: var(--danger);
+}
+
+.input p {
+  margin: 0;
+  color: var(--danger);
+  font-size: 15px;
+}
