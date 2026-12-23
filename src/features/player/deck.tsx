@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { DownloadMixButton } from './download-mix-button'
 import { Track, type TrackState } from './track'
 import { Transport } from './transport'
 import { stemUrl } from './use-music'
@@ -19,12 +20,19 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
   const isAudible = (type: string) =>
     hasSolo ? tracks[type].isSolo : !tracks[type].isMuted
 
-  useEffect(() => {
-    for (const type of stems) {
-      const { volume, isMuted, isSolo } = tracks[type]
-      player.setVolume(type, (hasSolo ? isSolo : !isMuted) ? volume : 0)
-    }
-  }, [player, stems, tracks, hasSolo])
+  // O que se ouve de verdade, já contando mudo e solo.
+  const volumes = useMemo(
+    () =>
+      Object.fromEntries(
+        stems.map((type) => {
+          const { volume, isMuted, isSolo } = tracks[type]
+          return [type, (hasSolo ? isSolo : !isMuted) ? volume : 0]
+        }),
+      ),
+    [stems, tracks, hasSolo],
+  )
+
+  useEffect(() => player.setVolumes(volumes), [player, volumes])
 
   const toggle = useCallback(async () => {
     if (player.isPlaying) player.pause()
@@ -71,7 +79,9 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
           onSeek={seekTo}
         />
       ))}
-      <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef} />
+      <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef}>
+        <DownloadMixButton separationId={separationId} volumes={volumes} />
+      </Transport>
     </div>
   )
 }

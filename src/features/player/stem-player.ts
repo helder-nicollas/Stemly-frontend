@@ -3,6 +3,10 @@ import { ApiError } from '../../shared/api'
 const SAMPLE_RATE = 44100
 const START_DELAY = 0.05
 const FADE = 0.015
+const PEAK_DELAY_MS = 150
+// A busca do pico pula amostras e erra até 5%. A folga cobre esse erro.
+const SAFE_PEAK = 0.95
+const PEAK_STEP = 8
 
 /**
  * Toca várias faixas em sincronia exata. Quatro <audio> separados se desencontram aos
@@ -15,10 +19,16 @@ export class StemPlayer {
   private context = new AudioContext({ sampleRate: SAMPLE_RATE })
   private buffers = new Map<string, AudioBuffer>()
   private gains = new Map<string, GainNode>()
+  private master = this.context.createGain()
+  private peakTimer = 0
   private sources: AudioBufferSourceNode[] = []
   private startedAt = 0
   private offset = 0
   private handleEnd = () => {}
+
+  constructor() {
+    this.master.connect(this.context.destination)
+  }
 
   async load(
     urls: Record<string, string>,
@@ -38,7 +48,7 @@ export class StemPlayer {
         signal.throwIfAborted()
 
         const gain = this.context.createGain()
-        gain.connect(this.context.destination)
+        gain.connect(this.master)
         this.buffers.set(type, buffer)
         this.gains.set(type, gain)
         this.duration = Math.max(this.duration, buffer.duration)
@@ -75,9 +85,15 @@ export class StemPlayer {
     if (wasPlaying) this.start()
   }
 
-  setVolume(type: string, volume: number): void {
-    // Uma transição curta evita o estalo de uma mudança brusca de volume.
-    this.gains.get(type)?.gain.setTargetAtTime(volume, this.context.currentTime, FADE)
+  setVolumes(volumes: Record<string, number>): void {
+    for (const [type, gain] of this.gains) this.fade(gain, volumes[type])
+
+    // A soma das faixas pode passar do volume máximo e distorcer. Como no arquivo
+    // baixado, tudo abaixa por igual. A conta espera a pessoa parar de mexer.
+    clearTimeout(this.peakTimer)
+    this.peakTimer = window.setTimeout(() => {
+      this.fade(this.master, SAFE_PEAK / Math.max(findMixPeak(this.buffers, volumes), SAFE_PEAK))
+    }, PEAK_DELAY_MS)
   }
 
   /** Os picos de volume de cada faixa, na mesma escala, para desenhar as ondas. */
@@ -91,8 +107,14 @@ export class StemPlayer {
 
   dispose(): void {
     this.stop()
+    clearTimeout(this.peakTimer)
     this.buffers.clear()
     void this.context.close()
+  }
+
+  private fade(node: GainNode, volume: number): void {
+    // Uma transição curta evita o estalo de uma mudança brusca de volume.
+    node.gain.setTargetAtTime(volume, this.context.currentTime, FADE)
   }
 
   private start(): void {
@@ -159,4 +181,25 @@ function findPeaks(buffer: AudioBuffer, count: number): number[] {
     }
     return peak
   })
+}
+
+function findMixPeak(
+  buffers: Map<string, AudioBuffer>,
+  volumes: Record<string, number>,
+): number {
+  const audible = [...buffers].filter(([type]) => volumes[type] > 0)
+  let peak = 0
+  for (const channel of [0, 1]) {
+    const stems = audible.map(([type, buffer]) => ({
+      samples: buffer.getChannelData(Math.min(channel, buffer.numberOfChannels - 1)),
+      volume: volumes[type],
+    }))
+    const length = Math.max(0, ...stems.map(({ samples }) => samples.length))
+    for (let i = 0; i < length; i += PEAK_STEP) {
+      let sum = 0
+      for (const { samples, volume } of stems) sum += (samples[i] ?? 0) * volume
+      peak = Math.max(peak, Math.abs(sum))
+    }
+  }
+  return peak
 }

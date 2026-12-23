@@ -30,15 +30,31 @@ export async function api<T>(
   schema: z.ZodType<T>,
   init?: RequestInit,
 ): Promise<T> {
+  const text = await (await request(path, init)).text()
+  return schema.parse(text ? JSON.parse(text) : undefined)
+}
+
+/** Baixa pelo fetch, e não por um link, para a tela poder mostrar a espera e o erro. */
+export async function downloadFile(path: string): Promise<void> {
+  const response = await request(path)
+  const header = response.headers.get('Content-Disposition') ?? ''
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(await response.blob())
+  link.download = decodeURIComponent(header.split("filename*=utf-8''")[1] ?? '')
+  link.click()
+  // O navegador precisa de um instante para começar a salvar antes de liberar a memória.
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+}
+
+async function request(path: string, init?: RequestInit): Promise<Response> {
   let response: Response
   try {
     response = await fetch(`/api${path}`, init)
   } catch {
     throw new ApiError(0)
   }
-  const text = await response.text()
-  if (!response.ok) throw new ApiError(response.status, parseError(text))
-  return schema.parse(text ? JSON.parse(text) : undefined)
+  if (!response.ok) throw new ApiError(response.status, parseError(await response.text()))
+  return response
 }
 
 export function postJson<T>(path: string, schema: z.ZodType<T>, body?: unknown) {

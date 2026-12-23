@@ -3,6 +3,7 @@
   padding: 12px 16px;
   border-radius: 10px;
   background: #ffe3de;
+  color: var(--ink);
 }
 
 form .message {

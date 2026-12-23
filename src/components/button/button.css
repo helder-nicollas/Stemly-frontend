@@ -25,6 +25,7 @@
 
 .button-quiet {
   background: var(--soft);
+  color: var(--ink);
 }
 
 .button-danger {

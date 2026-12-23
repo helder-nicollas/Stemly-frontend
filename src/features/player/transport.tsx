@@ -1,5 +1,5 @@
 import { Pause, Play } from 'lucide-react'
-import { type RefObject, useEffect, useState } from 'react'
+import { type ReactNode, type RefObject, useEffect, useState } from 'react'
 import { Button } from '../../components/button/button'
 import { formatDuration } from '../../helpers/format'
 import type { StemPlayer } from './stem-player'
@@ -10,9 +10,10 @@ type Props = {
   onToggle: () => void
   /** Recebe a posição em --progress, para as ondas avançarem sem renderizar de novo. */
   deckRef: RefObject<HTMLDivElement | null>
+  children: ReactNode
 }
 
-export function Transport({ player, isPlaying, onToggle, deckRef }: Props) {
+export function Transport({ player, isPlaying, onToggle, deckRef, children }: Props) {
   const [time, setTime] = useState(0)
 
   useEffect(() => {
@@ -48,6 +49,7 @@ export function Transport({ player, isPlaying, onToggle, deckRef }: Props) {
         onChange={(event) => player.seek(Number(event.target.value))}
       />
       <span>{formatDuration(player.duration)}</span>
+      {children}
     </div>
   )
 }
