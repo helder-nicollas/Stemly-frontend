@@ -69,12 +69,19 @@
   list-style: none;
 }
 
+.musics li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .musics li + li {
   border-top: 1px solid var(--line);
 }
 
 .music {
   display: grid;
+  flex: 1;
   grid-template-columns: minmax(0, 1fr) auto 22px;
   align-items: center;
   column-gap: 16px;

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { z } from 'zod'
 import { api, uploadFile } from '../../shared/api'
 import { type MusicSummary, musicListSchema, uploadedSchema } from './schemas'
 
@@ -15,6 +16,24 @@ export function useMusics() {
     queryFn: () => api('/musics', musicListSchema),
     // Só pergunta de novo enquanto houver música na fila ou sendo separada.
     refetchInterval: (query) => (query.state.data?.some(isRunning) ? POLL_MS : false),
+  })
+}
+
+export function useDeleteMusic() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (musicId: string) =>
+      api(`/musics/${encodeURIComponent(musicId)}`, z.void(), { method: 'DELETE' }),
+    onSuccess: async (_, musicId) => {
+      // Uma consulta que já estava a caminho traria a música apagada de volta.
+      await client.cancelQueries({ queryKey: MUSICS_KEY })
+      client.setQueryData<MusicSummary[]>(MUSICS_KEY, (musics) =>
+        musics?.filter(({ id }) => id !== musicId),
+      )
+      client.removeQueries({ queryKey: [...MUSICS_KEY, musicId] })
+    },
+    // A recusa indica que a lista na tela está desatualizada.
+    onError: () => client.invalidateQueries({ queryKey: MUSICS_KEY }),
   })
 }
 

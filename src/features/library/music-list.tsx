@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { formatDate, formatDuration } from '../../helpers/format'
+import { DeleteMusicButton } from './delete-music-button'
 import type { MusicSummary, SeparationStatus } from './schemas'
 
 const STATUS: Record<SeparationStatus, string> = {
@@ -16,6 +17,7 @@ export function MusicList({ musics }: { musics: MusicSummary[] }) {
       {musics.map((music) => (
         <li key={music.id}>
           <MusicRow music={music} />
+          <DeleteMusicButton music={music} />
         </li>
       ))}
     </ul>

@@ -27,6 +27,22 @@
   background: var(--soft);
 }
 
+.button-danger {
+  padding: 0 16px;
+  background: var(--danger);
+  color: #fff;
+}
+
+.button-icon {
+  width: 44px;
+  padding: 0;
+  background: transparent;
+}
+
+.button-icon:hover:enabled {
+  background: var(--soft);
+}
+
 .button-outline {
   padding: 0 10px;
   border: 2px solid var(--ink);

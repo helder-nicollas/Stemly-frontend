@@ -1,0 +1,40 @@
+.dropdown {
+  z-index: 10;
+  min-width: 208px;
+  max-height: var(--radix-dropdown-menu-content-available-height);
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(27 22 34 / 16%);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 9px;
+  outline: none;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.dropdown-item[data-highlighted] {
+  background: var(--soft);
+}
+
+.dropdown-item[data-disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.dropdown-separator {
+  height: 1px;
+  margin: 6px;
+  background: var(--line);
+}

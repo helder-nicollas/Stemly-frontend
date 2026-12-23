@@ -29,6 +29,8 @@ npm run build
 - **React Hook Form** controla os formulários.
 - **Zod** define as regras dos formulários e confere o formato das respostas da API.
 - **React Router** cuida dos endereços das telas.
+- **Radix UI** dá o comportamento do `Dropdown` e do `ConfirmDialog`: teclado, foco e
+  posição. O visual é nosso.
 
 ## Organização
 
@@ -43,9 +45,11 @@ src/
   helpers/             funções simples, como as de formatação
   shared/              acesso à API e cache do React Query
   features/
+    account/           minha conta
     auth/              cadastro, login e logout
     library/           envio e lista de músicas
     player/            player com as faixas
+    subscriptions/     assinaturas
 ```
 
 ## Design system
@@ -58,6 +62,15 @@ no `src/index.css`.
 <Button type="submit">Entrar</Button>
 <Button variant="quiet">Sair</Button>
 <Input label="E-mail" type="email" error={errors.email?.message} {...register('email')} />
+
+<Dropdown trigger={<Button>Abrir</Button>}>
+  <DropdownItem asChild>
+    <Link to="/account">Minha conta</Link>
+  </DropdownItem>
+  <DropdownItem onSelect={sair}>Sair</DropdownItem>
+</Dropdown>
 ```
 
-O `Button` tem quatro variantes: `primary` (padrão), `quiet`, `outline` e `round`.
+O `Button` tem seis variantes: `primary` (padrão), `quiet`, `danger`, `outline`, `icon` e
+`round`. Para uma ação sem volta, use o `ConfirmDialog`, como em
+`features/library/delete-music-button.tsx`.

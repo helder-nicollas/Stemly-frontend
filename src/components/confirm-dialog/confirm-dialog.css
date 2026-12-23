@@ -1,0 +1,38 @@
+.confirm-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: rgb(27 22 34 / 55%);
+}
+
+.confirm {
+  position: fixed;
+  z-index: 21;
+  inset: 0;
+  width: min(440px, calc(100% - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.confirm h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.confirm p {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}

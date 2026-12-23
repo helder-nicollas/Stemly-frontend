@@ -1,0 +1,33 @@
+import { Trash2 } from 'lucide-react'
+import { Button } from '../../components/button/button'
+import { ConfirmDialog } from '../../components/confirm-dialog/confirm-dialog'
+import type { MusicSummary } from './schemas'
+import { useDeleteMusic } from './use-musics'
+
+export function DeleteMusicButton({ music }: { music: MusicSummary }) {
+  const deleteMusic = useDeleteMusic()
+  const isProcessing = music.status === 'processing'
+
+  return (
+    <ConfirmDialog
+      trigger={
+        <Button
+          variant="icon"
+          aria-label={`Apagar ${music.title}`}
+          title={isProcessing ? 'Espere a separação terminar para apagar' : 'Apagar'}
+          disabled={isProcessing}
+        >
+          <Trash2 size={20} aria-hidden="true" />
+        </Button>
+      }
+      title="Apagar esta música?"
+      confirmLabel={deleteMusic.isPending ? 'Apagando…' : 'Apagar'}
+      isPending={deleteMusic.isPending}
+      error={deleteMusic.error?.message}
+      onConfirm={() => deleteMusic.mutate(music.id)}
+      onOpenChange={() => deleteMusic.reset()}
+    >
+      “{music.title}” e as faixas separadas serão apagadas. Não dá para desfazer.
+    </ConfirmDialog>
+  )
+}

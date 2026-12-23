@@ -38,8 +38,8 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
 
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
-      // Em um botão ou link, a barra de espaço já tem outra função.
-      const isControl = (event.target as HTMLElement).closest('button, a')
+      // Em um botão, link ou menu, a barra de espaço já tem outra função.
+      const isControl = (event.target as HTMLElement).closest('button, a, [role="menu"]')
       if (event.code !== 'Space' || isControl) return
       event.preventDefault()
       void toggle()
