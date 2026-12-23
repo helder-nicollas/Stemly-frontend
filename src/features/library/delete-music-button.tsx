@@ -14,8 +14,8 @@ export function DeleteMusicButton({ music }: { music: MusicSummary }) {
         <Button
           variant="icon"
           aria-label={`Apagar ${music.title}`}
-          title={isProcessing ? 'Espere a separação terminar para apagar' : 'Apagar'}
-          disabled={isProcessing}
+          tooltip="Apagar"
+          disabledReason={isProcessing ? 'Espere a separação terminar para apagar' : undefined}
         >
           <Trash2 size={20} aria-hidden="true" />
         </Button>

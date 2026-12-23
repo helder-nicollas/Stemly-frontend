@@ -27,7 +27,7 @@ function UserMenu({ user }: { user: User }) {
   return (
     <Dropdown
       trigger={
-        <Button variant="quiet" aria-label={`Menu de ${user.name}`} disabled={logout.isPending}>
+        <Button variant="ghost" aria-label={`Menu de ${user.name}`} isLoading={logout.isPending}>
           <Avatar name={user.name} />
           <ChevronDown size={18} aria-hidden="true" />
         </Button>

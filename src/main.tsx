@@ -1,5 +1,6 @@
 import '@fontsource-variable/figtree'
 import { QueryClientProvider } from '@tanstack/react-query'
+import { Tooltip } from 'radix-ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <App />
+        <Tooltip.Provider delayDuration={400}>
+          <App />
+        </Tooltip.Provider>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

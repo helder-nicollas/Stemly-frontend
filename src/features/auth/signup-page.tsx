@@ -47,7 +47,7 @@ export function SignupPage() {
           {...register('password')}
         />
         {errors.root && <Message>{errors.root.message}</Message>}
-        <Button type="submit" disabled={signup.isPending}>
+        <Button type="submit" isLoading={signup.isPending}>
           {signup.isPending ? 'Criando…' : 'Criar conta'}
         </Button>
       </form>

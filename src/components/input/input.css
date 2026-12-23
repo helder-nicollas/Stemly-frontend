@@ -13,6 +13,19 @@
   border: 2px solid var(--line);
   border-radius: 10px;
   background: #fff;
+  transition: border-color 0.15s;
+}
+
+@media (hover: hover) {
+  .input input:hover {
+    border-color: var(--muted);
+  }
+}
+
+.input input:focus {
+  border-color: var(--focus);
+  outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
+  outline-offset: 0;
 }
 
 .input input[aria-invalid] {

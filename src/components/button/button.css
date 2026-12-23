@@ -8,12 +8,26 @@
   border: 0;
   border-radius: 10px;
   font-weight: 650;
+  text-decoration: none;
   cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.15s,
+    scale 0.1s;
 }
 
-.button:disabled {
-  cursor: default;
-  opacity: 0.6;
+.button:active:not([aria-disabled]) {
+  scale: 0.96;
+}
+
+.button[aria-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button[aria-busy] {
+  cursor: progress;
+  opacity: 0.8;
 }
 
 .button-primary {
@@ -28,6 +42,11 @@
   color: var(--ink);
 }
 
+.button-ghost {
+  background: transparent;
+  color: inherit;
+}
+
 .button-danger {
   padding: 0 16px;
   background: var(--danger);
@@ -38,22 +57,7 @@
   width: 44px;
   padding: 0;
   background: transparent;
-}
-
-.button-icon:hover:enabled {
-  background: var(--soft);
-}
-
-.button-outline {
-  padding: 0 10px;
-  border: 2px solid var(--ink);
-  background: transparent;
-  font-size: 15px;
-}
-
-.button-outline[aria-pressed='true'] {
-  background: var(--ink);
-  color: #fff;
+  color: inherit;
 }
 
 .button-round {
@@ -63,4 +67,49 @@
   border-radius: 50%;
   background: #fff;
   color: var(--ink);
+}
+
+/* Só com mouse. No celular, o hover ficaria preso depois do toque. */
+@media (hover: hover) {
+  .button-primary:hover:not([aria-disabled]) {
+    background: var(--ink-hover);
+  }
+
+  .button-quiet:hover:not([aria-disabled]),
+  .button-quiet[data-state='open'] {
+    background: var(--soft-hover);
+  }
+
+  .button-danger:hover:not([aria-disabled]) {
+    background: var(--danger-hover);
+  }
+
+  .button-ghost:hover:not([aria-disabled]),
+  .button-ghost[data-state='open'],
+  .button-icon:hover:not([aria-disabled]) {
+    background: var(--tint);
+  }
+
+  .button-round:hover:not([aria-disabled]) {
+    background: var(--soft-hover);
+    scale: 1.06;
+  }
+}
+
+.button-round:active:not([aria-disabled]) {
+  scale: 0.96;
+}
+
+.button-spinner {
+  animation: spin 1s linear infinite;
+}
+
+.button[aria-busy] > svg:not(.button-spinner) {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
 }

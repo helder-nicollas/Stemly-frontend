@@ -3,6 +3,7 @@
   z-index: 20;
   inset: 0;
   background: rgb(27 22 34 / 55%);
+  animation: fade-in 0.15s;
 }
 
 .confirm {
@@ -17,6 +18,7 @@
   overflow-y: auto;
   border-radius: 16px;
   background: #fff;
+  animation: pop-in 0.15s;
 }
 
 .confirm h2 {

@@ -1,6 +1,7 @@
 import { Pause, Play } from 'lucide-react'
 import { type ReactNode, type RefObject, useEffect, useState } from 'react'
 import { Button } from '../../components/button/button'
+import { Slider } from '../../components/slider/slider'
 import { formatDuration } from '../../helpers/format'
 import type { StemPlayer } from './stem-player'
 
@@ -34,19 +35,18 @@ export function Transport({ player, isPlaying, onToggle, deckRef, children }: Pr
         variant="round"
         onClick={onToggle}
         aria-label={isPlaying ? 'Pausar' : 'Tocar'}
+        tooltip={isPlaying ? 'Pausar (espaço)' : 'Tocar (espaço)'}
       >
         {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
       </Button>
       <span>{formatDuration(time)}</span>
-      <input
-        type="range"
-        min="0"
-        max={player.duration}
-        step="0.1"
+      <Slider
+        label="Posição na música"
         value={time}
-        aria-label="Posição na música"
-        aria-valuetext={`${formatDuration(time)} de ${formatDuration(player.duration)}`}
-        onChange={(event) => player.seek(Number(event.target.value))}
+        max={player.duration}
+        step={1}
+        valueText={`${formatDuration(time)} de ${formatDuration(player.duration)}`}
+        onChange={(next) => player.seek(next)}
       />
       <span>{formatDuration(player.duration)}</span>
       {children}

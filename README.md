@@ -29,8 +29,8 @@ npm run build
 - **React Hook Form** controla os formulários.
 - **Zod** define as regras dos formulários e confere o formato das respostas da API.
 - **React Router** cuida dos endereços das telas.
-- **Radix UI** dá o comportamento do `Dropdown` e do `ConfirmDialog`: teclado, foco e
-  posição. O visual é nosso.
+- **Radix UI** dá o comportamento de `Button`, `Toggle`, `Slider`, `Tooltip`, `Dropdown` e
+  `ConfirmDialog`: teclado, foco e posição. O visual é nosso.
 
 ## Organização
 
@@ -71,6 +71,8 @@ no `src/index.css`.
 </Dropdown>
 ```
 
-O `Button` tem seis variantes: `primary` (padrão), `quiet`, `danger`, `outline`, `icon` e
-`round`. Para uma ação sem volta, use o `ConfirmDialog`, como em
+O `Button` tem seis variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo), `danger`,
+`icon` e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
+desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. Para ligar e
+desligar algo, use o `Toggle`, e para escolher um valor, o `Slider`. Para uma ação sem volta, use o `ConfirmDialog`, como em
 `features/library/delete-music-button.tsx`.

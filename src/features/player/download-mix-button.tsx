@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { Download, LoaderCircle } from 'lucide-react'
+import { Download } from 'lucide-react'
 import { Button } from '../../components/button/button'
 import { Message } from '../../components/message/message'
 import { downloadFile } from '../../shared/api'
@@ -23,15 +23,12 @@ export function DownloadMixButton({ separationId, volumes }: Props) {
       <Button
         variant="quiet"
         aria-label={label}
-        title={isSilent ? 'Deixe pelo menos uma faixa com som' : 'Baixar com os volumes atuais'}
-        disabled={isSilent || download.isPending}
+        tooltip="Baixar com os volumes atuais"
+        disabledReason={isSilent ? 'Deixe pelo menos uma faixa com som' : undefined}
+        isLoading={download.isPending}
         onClick={() => download.mutate()}
       >
-        {download.isPending ? (
-          <LoaderCircle className="spin" size={20} aria-hidden="true" />
-        ) : (
-          <Download size={20} aria-hidden="true" />
-        )}
+        <Download size={20} aria-hidden="true" />
         <span className="download-mix-label">{label}</span>
       </Button>
       {download.error && <Message>{download.error.message}</Message>}

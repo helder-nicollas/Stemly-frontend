@@ -27,12 +27,25 @@
   transition: height 0.2s;
 }
 
+.upload > svg {
+  transition: translate 0.2s;
+}
+
+.upload:hover > svg,
+.upload[data-dragging] > svg {
+  translate: 0 -4px;
+}
+
+.upload:has(input:disabled) {
+  cursor: progress;
+}
+
 .upload:hover::after,
 .upload[data-dragging]::after {
   height: 28px;
 }
 
-.upload:focus-within {
+.upload:has(:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
@@ -90,8 +103,29 @@
   text-decoration: none;
 }
 
-a.music:hover {
-  background: var(--soft);
+a.music {
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+a.music svg {
+  transition: translate 0.15s;
+}
+
+@media (hover: hover) {
+  a.music:hover {
+    background: var(--soft);
+  }
+
+  a.music:hover .music-title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  a.music:hover svg {
+    translate: 4px;
+  }
 }
 
 .music-title {

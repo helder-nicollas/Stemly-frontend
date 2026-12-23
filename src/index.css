@@ -5,6 +5,11 @@
   --line: #d9d4e0;
   --soft: #f1eef5;
   --danger: #b3261e;
+  --ink-hover: #3a3148;
+  --soft-hover: #e2dcea;
+  --danger-hover: #8f1d17;
+  /* Escurece de leve qualquer fundo. */
+  --tint: rgb(27 22 34 / 12%);
   --focus: #4a55e0;
   --vocals: #ff806b;
   --drums: #ffcb3d;
@@ -42,6 +47,26 @@ h1 {
 a {
   color: inherit;
   font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
 }
 
 :focus-visible {
@@ -58,5 +83,6 @@ a {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+    animation: none !important;
   }
 }

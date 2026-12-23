@@ -41,7 +41,7 @@ export function LoginPage() {
           {...register('password')}
         />
         {errors.root && <Message>{errors.root.message}</Message>}
-        <Button type="submit" disabled={login.isPending}>
+        <Button type="submit" isLoading={login.isPending}>
           {login.isPending ? 'Entrando…' : 'Entrar'}
         </Button>
       </form>

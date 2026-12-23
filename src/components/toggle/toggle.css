@@ -1,0 +1,34 @@
+.toggle {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background 0.15s,
+    scale 0.1s;
+}
+
+.toggle:active {
+  scale: 0.96;
+}
+
+.toggle[data-state='on'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (hover: hover) {
+  .toggle[data-state='off']:hover {
+    background: var(--tint);
+  }
+
+  .toggle[data-state='on']:hover {
+    background: var(--ink-hover);
+  }
+}

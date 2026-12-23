@@ -1,6 +1,9 @@
 import { Download } from 'lucide-react'
 import { type CSSProperties, type MouseEvent, memo } from 'react'
 import { Button } from '../../components/button/button'
+import { Slider } from '../../components/slider/slider'
+import { Toggle } from '../../components/toggle/toggle'
+import { formatDuration } from '../../helpers/format'
 import { stemInfo } from './stems'
 
 export type TrackState = { volume: number; isMuted: boolean; isSolo: boolean }
@@ -8,6 +11,7 @@ export type TrackState = { volume: number; isMuted: boolean; isSolo: boolean }
 type Props = {
   type: string
   peaks: number[]
+  duration: number
   state: TrackState
   isAudible: boolean
   downloadUrl: string
@@ -18,6 +22,7 @@ type Props = {
 export const Track = memo(function Track({
   type,
   peaks,
+  duration,
   state,
   isAudible,
   downloadUrl,
@@ -25,10 +30,14 @@ export const Track = memo(function Track({
   onSeek,
 }: Props) {
   const { label, color } = stemInfo(type)
+  const percent = `${Math.round(state.volume * 100)}%`
 
-  function handleWaveClick(event: MouseEvent) {
-    const box = event.currentTarget.getBoundingClientRect()
-    onSeek((event.clientX - box.left) / box.width)
+  /** Mostra o tempo sob o mouse. Mexe direto no elemento, para não renderizar de novo. */
+  function handleWaveMove(event: MouseEvent<HTMLElement>) {
+    const wave = event.currentTarget
+    const fraction = positionIn(event)
+    wave.style.setProperty('--pointer', `${fraction * 100}%`)
+    wave.dataset.time = formatDuration(fraction * duration)
   }
 
   return (
@@ -40,35 +49,41 @@ export const Track = memo(function Track({
     >
       <div className="track-controls">
         <h2>{label}</h2>
-        <Button
-          variant="outline"
-          aria-pressed={state.isMuted}
-          onClick={() => onChange(type, { isMuted: !state.isMuted })}
+        <Toggle
+          pressed={state.isMuted}
+          onPressedChange={(isMuted) => onChange(type, { isMuted })}
         >
           Mudo
-        </Button>
-        <Button
-          variant="outline"
-          aria-pressed={state.isSolo}
-          onClick={() => onChange(type, { isSolo: !state.isSolo })}
+        </Toggle>
+        <Toggle
+          pressed={state.isSolo}
+          onPressedChange={(isSolo) => onChange(type, { isSolo })}
         >
           Solo
+        </Toggle>
+        <Button asChild variant="icon" tooltip="Baixar em WAV">
+          <a href={downloadUrl} aria-label={`Baixar ${label} em WAV`}>
+            <Download size={20} aria-hidden="true" />
+          </a>
         </Button>
-        <a href={downloadUrl} aria-label={`Baixar ${label} em WAV`} title="Baixar em WAV">
-          <Download size={20} aria-hidden="true" />
-        </a>
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          value={state.volume}
-          aria-label={`Volume: ${label}`}
-          onChange={(event) => onChange(type, { volume: Number(event.target.value) })}
-        />
+        <div className="track-volume">
+          <Slider
+            label={`Volume: ${label}`}
+            value={state.volume}
+            max={1}
+            step={0.01}
+            valueText={percent}
+            onChange={(volume) => onChange(type, { volume })}
+          />
+          <span aria-hidden="true">{percent}</span>
+        </div>
       </div>
       {/* Atalho para o mouse. No teclado, a barra de posição faz o mesmo. */}
-      <div className="wave" onClick={handleWaveClick}>
+      <div
+        className="wave"
+        onClick={(event) => onSeek(positionIn(event))}
+        onMouseMove={handleWaveMove}
+      >
         <Wave peaks={peaks} />
         <div className="wave-played">
           <Wave peaks={peaks} />
@@ -77,6 +92,11 @@ export const Track = memo(function Track({
     </section>
   )
 })
+
+function positionIn(event: MouseEvent): number {
+  const box = event.currentTarget.getBoundingClientRect()
+  return Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1)
+}
 
 function Wave({ peaks }: { peaks: number[] }) {
   const path = peaks

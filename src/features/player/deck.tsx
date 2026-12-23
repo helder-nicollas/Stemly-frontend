@@ -72,6 +72,7 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
           key={type}
           type={type}
           peaks={peaks[type]}
+          duration={player.duration}
           state={tracks[type]}
           isAudible={isAudible(type)}
           downloadUrl={`${stemUrl(separationId, type)}?download=true`}

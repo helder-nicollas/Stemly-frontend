@@ -41,7 +41,7 @@ export function ConfirmDialog({
               <Button variant="quiet">Cancelar</Button>
             </AlertDialog.Cancel>
             {/* Não usa AlertDialog.Action, que fecharia a janela antes da resposta. */}
-            <Button variant="danger" onClick={onConfirm} disabled={isPending}>
+            <Button variant="danger" onClick={onConfirm} isLoading={isPending}>
               {confirmLabel}
             </Button>
           </div>

@@ -49,19 +49,19 @@
   font-size: 22px;
 }
 
-.track a {
+.track-volume {
   display: grid;
-  place-items: center;
-  height: 44px;
-  color: var(--ink);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
 }
 
-.track input {
-  grid-column: 1 / -1;
-  width: 100%;
-  height: 32px;
-  margin: 0;
-  accent-color: var(--ink);
+.track-volume span {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
 }
 
 .wave {
@@ -89,6 +89,36 @@
   opacity: 1;
 }
 
+/* A linha e o tempo sob o mouse, preenchidos em handleWaveMove. */
+@media (hover: hover) {
+  .wave:hover::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 var(--pointer, 0%);
+    width: 2px;
+    background: var(--ink);
+    content: '';
+    pointer-events: none;
+  }
+
+  .wave:hover::after {
+    position: absolute;
+    z-index: 1;
+    top: 8px;
+    left: clamp(28px, var(--pointer, 0%), 100% - 28px);
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    content: attr(data-time);
+    pointer-events: none;
+    translate: -50%;
+  }
+}
+
 .transport {
   position: sticky;
   bottom: 0;
@@ -102,13 +132,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.transport input {
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  accent-color: #fff;
-}
-
 .transport .message {
   grid-column: 1 / -1;
   margin: 0;
@@ -116,16 +139,6 @@
 
 .download-mix-label {
   min-width: 124px;
-}
-
-.spin {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    rotate: 1turn;
-  }
 }
 
 .deck :focus-visible {
