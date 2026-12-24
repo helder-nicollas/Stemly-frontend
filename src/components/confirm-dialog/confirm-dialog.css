@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 20;
   inset: 0;
-  background: rgb(27 22 34 / 55%);
+  background: var(--overlay);
   animation: fade-in 0.15s;
 }
 
@@ -17,7 +17,9 @@
   padding: 24px;
   overflow-y: auto;
   border-radius: 16px;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  box-shadow: var(--shadow);
   animation: pop-in 0.15s;
 }
 

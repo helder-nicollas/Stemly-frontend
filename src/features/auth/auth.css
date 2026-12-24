@@ -6,13 +6,14 @@
 
 .auth-art {
   display: grid;
+  background: var(--surface);
   grid-template-rows: repeat(4, minmax(0, 1fr));
 }
 
 .auth-art svg {
   width: 100%;
   height: 100%;
-  fill: var(--ink);
+  fill: currentColor;
 }
 
 .auth-panel {

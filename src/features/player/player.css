@@ -1,207 +1,302 @@
-.player-heading,
+.player-notice,
 .player-loading {
-  max-width: 1240px;
-  margin-inline: auto;
-  padding: 24px max(5vw, 16px);
+    padding: 16px clamp(16px, 5vw, 32px);
 }
 
-.player-heading a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
+/* As faixas têm altura fixa, e a barra de tocar fica sempre embaixo. */
+.deck {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
 }
 
-.player-heading h1 {
-  margin: 8px 0 0;
-  overflow-wrap: anywhere;
+/* Duas seções: o painel de controles, com largura fixa, e as ondas, com o resto. */
+.tracks {
+    --gutter: clamp(16px, 5vw, 32px);
+    --controls-width: 220px;
+    /* A borda do painel fica no meio deste espaço. */
+    --controls-gap: 40px;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px var(--gutter);
+}
+
+/* O painel vai do cabeçalho até a barra de tocar, mesmo quando sobra espaço embaixo. */
+.tracks::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(
+        var(--gutter) + var(--controls-width) + var(--controls-gap) / 2
+    );
+    border-right: 1px solid var(--line);
+    content: "";
+    pointer-events: none;
+}
+
+.track-list {
+    display: grid;
+    gap: 6px;
+}
+
+/* Cobre a área das ondas até a barra de tocar. A linha anda dentro dela, com --progress. */
+.playhead {
+    position: absolute;
+    inset: 12px var(--gutter) 0
+        calc(var(--gutter) + var(--controls-width) + var(--controls-gap));
+    pointer-events: none;
+}
+
+.playhead::before,
+.playhead::after {
+    position: absolute;
+    left: var(--progress, 0%);
+    background: var(--text);
+    /* O contorno escuro destaca a linha clara sobre as faixas. */
+    box-shadow: 0 0 0 1px var(--bg);
+    content: "";
+    translate: -50%;
+}
+
+.playhead::before {
+    width: 2px;
+    height: 100%;
+}
+
+.playhead::after {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px 3px 6px 6px;
 }
 
 .player-loading progress {
-  width: min(420px, 100%);
-  height: 12px;
-  accent-color: var(--ink);
+    width: min(420px, 100%);
+    height: 12px;
+    accent-color: var(--text);
 }
 
 .metronome {
-  display: grid;
-  grid-template-columns: auto 280px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px 24px;
-  padding: 12px clamp(16px, 5vw, 32px);
-  background: var(--soft);
+    display: grid;
+    gap: 4px;
 }
 
-.metronome .toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.metronome small,
+.metronome-empty {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
 }
 
-.metronome p {
-  margin: 0;
-  color: var(--muted);
+.metronome-icon {
+    position: relative;
+    display: grid;
 }
 
+/* O ponto mostra que o metrônomo está ligado, mesmo com a caixa fechada. */
+.metronome-icon[data-on]::after {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--raised);
+    border-radius: 50%;
+    background: var(--other);
+    content: "";
+}
+
+/* A cor fica só na onda. Os controles ficam sobre o fundo da página. */
 .track {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  background: var(--color);
-  transition: background 0.15s;
-}
-
-.track[data-silent] {
-  background: #dedae4;
+    display: grid;
+    grid-template-columns: var(--controls-width) minmax(0, 1fr);
+    gap: var(--controls-gap);
 }
 
 .track-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto 44px;
-  align-items: center;
-  align-content: center;
-  gap: 4px 8px;
-  padding: 16px 20px 16px max(5vw, 16px);
-  padding-left: clamp(16px, 5vw, 32px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    align-content: center;
+    gap: 0 6px;
 }
 
 .track h2 {
-  margin: 0;
-  font-size: 22px;
+    margin: 0;
+    font-size: 15px;
+}
+
+/* Com o mouse, os controles da faixa podem ser ainda menores. */
+@media (pointer: fine) and (min-width: 761px) {
+    .tracks {
+        --control-size: 28px;
+    }
+
+    .transport-seek {
+        --control-size: 24px;
+    }
 }
 
 .track-volume,
 .metronome-volume {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 12px;
-}
-
-.metronome-volume {
-  grid-column: auto;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 12px;
 }
 
 .track-volume span,
 .metronome-volume span {
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  text-align: right;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
 }
 
 .wave {
-  position: relative;
-  min-height: 124px;
-  cursor: pointer;
+    position: relative;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color);
+    transition: background 0.15s;
+    cursor: pointer;
 }
 
 .wave svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--ink);
-  opacity: 0.35;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--on-color);
+    opacity: 0.52;
 }
 
 .wave-played {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
 }
 
 .wave-played svg {
-  opacity: 1;
+    opacity: 1;
+}
+
+/* Faixa que não está tocando, por mudo ou pelo solo de outra. */
+.track[data-silent] .wave {
+    background: var(--track-silent);
 }
 
 /* A linha e o tempo sob o mouse, preenchidos em handleWaveMove. */
 @media (hover: hover) {
-  .wave[data-time]:hover::before {
-    position: absolute;
-    z-index: 1;
-    inset: 0 auto 0 var(--pointer, 0%);
-    width: 2px;
-    background: var(--ink);
-    content: '';
-    pointer-events: none;
-  }
+    .wave[data-time]:hover::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0 auto 0 var(--pointer, 0%);
+        width: 2px;
+        background: var(--on-color);
+        content: "";
+        pointer-events: none;
+    }
 
-  .wave[data-time]:hover::after {
-    position: absolute;
-    z-index: 1;
-    top: 8px;
-    left: clamp(28px, var(--pointer, 0%), 100% - 28px);
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--ink);
-    color: #fff;
-    font-size: 14px;
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    content: attr(data-time);
-    pointer-events: none;
-    translate: -50%;
-  }
+    .wave[data-time]:hover::after {
+        position: absolute;
+        z-index: 1;
+        top: 4px;
+        left: clamp(24px, var(--pointer, 0%), 100% - 24px);
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--on-color);
+        color: var(--text);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        content: attr(data-time);
+        pointer-events: none;
+        translate: -50%;
+    }
 }
 
+/* O player fica no centro, com a posição embaixo do botão, e as ações à direita. */
 .transport {
-  position: sticky;
-  bottom: 0;
-  display: grid;
-  grid-template-columns: 56px auto minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 16px;
-  padding: 14px clamp(16px, 5vw, 32px);
-  background: var(--ink);
-  color: #fff;
-  font-variant-numeric: tabular-nums;
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    grid-template-areas:
+        ". play actions"
+        ". seek actions";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(
+            max-content,
+            1fr
+        );
+    align-items: center;
+    justify-items: center;
+    gap: 6px 24px;
+    padding: 18px clamp(16px, 5vw, 32px) 14px;
+    background: var(--bg);
 }
 
+.transport > .button-round {
+    grid-area: play;
+}
+
+.transport-actions {
+    display: flex;
+    grid-area: actions;
+    justify-self: end;
+    gap: 8px;
+}
+
+.transport-seek {
+    display: grid;
+    grid-area: seek;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* O aviso flutua acima da barra, sem empurrar os botões. */
 .transport .message {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-
-.download-mix-label {
-  min-width: 124px;
-}
-
-.deck :focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.transport :focus-visible {
-  outline-color: var(--drums);
+    position: absolute;
+    right: clamp(16px, 5vw, 32px);
+    bottom: calc(100% + 12px);
+    margin: 0;
+    box-shadow: var(--shadow);
 }
 
 @media (max-width: 760px) {
-  .track {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    .track {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        margin-bottom: 8px;
+    }
 
-  .metronome {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
+    /* Aqui os controles ficam entre as ondas, e a linha passaria por cima deles. */
+    .playhead {
+        display: none;
+    }
 
-  .metronome p {
-    grid-column: 1 / -1;
-  }
+    /* Uma coluna só, então não há painel para separar. */
+    .tracks::before {
+        display: none;
+    }
 
-  .track-controls {
-    padding-block: 10px 0;
-  }
+    .transport {
+        grid-template-areas:
+            ". play actions"
+            "seek seek seek";
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 0 16px;
+        padding-block: 12px 4px;
+    }
 
-  .wave {
-    min-height: 72px;
-  }
-
-  .transport {
-    gap: 10px;
-  }
-
-  .download-mix-label {
-    display: none;
-  }
+    .transport-label {
+        display: none;
+    }
 }

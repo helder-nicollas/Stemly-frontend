@@ -39,16 +39,18 @@ export function Transport({ player, isPlaying, onToggle, deckRef, children }: Pr
       >
         {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
       </Button>
-      <span>{formatDuration(time)}</span>
-      <Slider
-        label="Posição na música"
-        value={time}
-        max={player.duration}
-        step={1}
-        valueText={`${formatDuration(time)} de ${formatDuration(player.duration)}`}
-        onChange={(next) => player.seek(next)}
-      />
-      <span>{formatDuration(player.duration)}</span>
+      <div className="transport-seek">
+        <span>{formatDuration(time)}</span>
+        <Slider
+          label="Posição na música"
+          value={time}
+          max={player.duration}
+          step={1}
+          valueText={`${formatDuration(time)} de ${formatDuration(player.duration)}`}
+          onChange={(next) => player.seek(next)}
+        />
+        <span>{formatDuration(player.duration)}</span>
+      </div>
       {children}
     </div>
   )

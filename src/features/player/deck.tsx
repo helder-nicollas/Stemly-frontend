@@ -70,23 +70,33 @@ export function Deck({ player, peaks, separationId, stems, rhythm }: Props) {
 
   return (
     <div className="deck" ref={deckRef}>
-      <Metronome player={player} rhythm={rhythm} />
-      {stems.map((type) => (
-        <Track
-          key={type}
-          type={type}
-          peaks={peaks[type]}
-          duration={player.duration}
-          state={tracks[type]}
-          isAudible={isAudible(type)}
-          downloadUrl={`${stemUrl(separationId, type)}?download=true`}
-          onChange={changeTrack}
-          onSeek={seekTo}
-        />
-      ))}
-      <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef}>
-        <DownloadMixButton separationId={separationId} volumes={volumes} />
-      </Transport>
+      <div className="tracks">
+        <div className="track-list">
+          {stems.map((type) => (
+            <Track
+              key={type}
+              type={type}
+              peaks={peaks[type]}
+              duration={player.duration}
+              state={tracks[type]}
+              isAudible={isAudible(type)}
+              downloadUrl={`${stemUrl(separationId, type)}?download=true`}
+              onChange={changeTrack}
+              onSeek={seekTo}
+            />
+          ))}
+        </div>
+        <div className="playhead" aria-hidden="true" />
+      </div>
+      <div className="">
+
+        <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef}>
+          <div className="transport-actions">
+            <Metronome player={player} rhythm={rhythm} />
+            <DownloadMixButton separationId={separationId} volumes={volumes} />
+          </div>
+        </Transport>
+      </div>
     </div>
   )
 }

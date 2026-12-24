@@ -1,88 +1,136 @@
 :root {
-  color-scheme: light;
-  --ink: #1b1622;
-  --muted: #655d70;
-  --line: #d9d4e0;
-  --soft: #f1eef5;
-  --danger: #b3261e;
-  --ink-hover: #3a3148;
-  --soft-hover: #e2dcea;
-  --danger-hover: #8f1d17;
-  /* Escurece de leve qualquer fundo. */
-  --tint: rgb(27 22 34 / 12%);
-  --focus: #4a55e0;
-  --vocals: #ff806b;
-  --drums: #ffcb3d;
-  --bass: #82aaff;
-  --other: #58d3a8;
+    color-scheme: dark;
+
+    /* Superfícies: quanto mais perto de quem usa, mais clara. */
+    --bg: #100e14;
+    --surface: #1a1721;
+    --raised: #25212e;
+    --raised-hover: #332d3f;
+    /* Clareia de leve qualquer fundo. */
+    --tint: rgb(255 255 255 / 10%);
+    --shadow: 0 12px 32px rgb(0 0 0 / 50%);
+    --overlay: rgb(0 0 0 / 65%);
+
+    /* Texto. O claro não é branco puro, para não cansar a vista. */
+    --text: #ece8f1;
+    --text-hover: #ffffff;
+    --text-muted: #aaa1b8;
+    /* Texto e ícones sobre um fundo claro ou colorido. */
+    --on-color: #0e0c12;
+
+    /* Linhas: a comum só divide, e a forte marca um campo. */
+    --line: #40394f;
+    --line-strong: #7d738e;
+    --focus: #9ba6ff;
+
+    /* Erro e ações sem volta. */
+    --danger: #ff9b8d;
+    --danger-soft: #41211f;
+    --danger-solid: #b5342a;
+    --danger-solid-hover: #9e2b22;
+
+    /* Cores da marca, uma por instrumento. */
+    --vocals: #ff806b;
+    --drums: #ffcb3d;
+    --bass: #82aaff;
+    --other: #58d3a8;
+
+    /* Fundo das faixas: mesmo brilho e mesma saturação, só o tom muda. */
+    --track-vocals: oklch(0.8 0.075 25);
+    --track-drums: oklch(0.8 0.075 88);
+    --track-bass: oklch(0.8 0.075 268);
+    --track-other: oklch(0.8 0.075 165);
+    --track-silent: #6f667e;
+
+    --toggle-red: #ff6a5b;
+    --toggle-yellow: #ffc233;
+
+    /* Altura de botões, sliders e itens de menu. Uma área pode trocar o valor só para ela. */
+    --control-size: 36px;
+    --header-height: 80px;
+}
+
+/* No toque, os alvos precisam ser maiores do que com o mouse. */
+@media (pointer: coarse), (max-width: 760px) {
+    :root {
+        --control-size: 44px;
+    }
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 17px/1.5 'Figtree Variable', system-ui, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font:
+        15px/1.5 "Figtree Variable",
+        system-ui,
+        sans-serif;
+}
+
+/* Abaixo de 16px, o iPhone aproxima a tela ao tocar em um campo. */
+@media (pointer: coarse), (max-width: 760px) {
+    body {
+        font-size: 16px;
+    }
 }
 
 button,
 input {
-  color: inherit;
-  font: inherit;
+    color: inherit;
+    font: inherit;
 }
 
 h1 {
-  font-size: clamp(32px, 5vw, 44px);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
 }
 
 a {
-  color: inherit;
-  font-weight: 600;
-  text-underline-offset: 3px;
+    color: inherit;
+    font-weight: 600;
+    text-underline-offset: 3px;
 }
 
 @media (hover: hover) {
-  a:hover {
-    text-decoration-thickness: 2px;
-  }
+    a:hover {
+        text-decoration-thickness: 2px;
+    }
 }
 
 @keyframes fade-in {
-  from {
-    opacity: 0;
-  }
+    from {
+        opacity: 0;
+    }
 }
 
 @keyframes pop-in {
-  from {
-    opacity: 0;
-    scale: 0.96;
-  }
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
 }
 
 .page {
-  max-width: 920px;
-  margin-inline: auto;
-  padding: 16px clamp(16px, 5vw, 32px) 64px;
+    padding: 24px max(clamp(16px, 5vw, 32px), (100% - 920px) / 2) 64px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
 }

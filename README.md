@@ -29,7 +29,7 @@ npm run build
 - **React Hook Form** controla os formulários.
 - **Zod** define as regras dos formulários e confere o formato das respostas da API.
 - **React Router** cuida dos endereços das telas.
-- **Radix UI** dá o comportamento de `Button`, `Toggle`, `Slider`, `Tooltip`, `Dropdown` e
+- **Radix UI** dá o comportamento de `Button`, `Toggle`, `Switch`, `Slider`, `Tooltip`, `Dropdown`, `Popover` e
   `ConfirmDialog`: teclado, foco e posição. O visual é nosso.
 
 ## Organização
@@ -40,7 +40,7 @@ minúsculas, separados por hífen, como `use-auth.ts`.
 ```text
 src/
   app.tsx              rotas, e quem pode ver cada tela
-  layout.tsx           cabeçalho das telas de quem está logado
+  layout.tsx           sidebar das telas de quem está logado, e os itens do menu
   components/          componentes compartilhados, cada um na sua pasta
   helpers/             funções simples, como as de formatação
   shared/              acesso à API e cache do React Query
@@ -58,6 +58,17 @@ Os componentes ficam em `src/components`, cada um em uma pasta com o seu CSS, co
 `button/button.tsx` e `button/button.css`. As cores ficam em variáveis
 no `src/index.css`.
 
+O visual é escuro. Cada variável tem o nome da função dela, e não da cor, e um componente nunca
+usa um valor fixo:
+
+| Variável | Uso |
+|---|---|
+| `--bg`, `--surface`, `--raised` | fundo da tela, moldura e caixas, menus e janelas |
+| `--text`, `--text-muted`, `--on-color` | texto, texto discreto e texto sobre uma cor |
+| `--line`, `--line-strong`, `--focus` | divisória, borda de campo e foco do teclado |
+| `--danger`, `--danger-soft`, `--danger-solid` | texto, fundo de aviso e botão |
+| `--track-*` | fundo de cada faixa no player |
+
 ```tsx
 <Button type="submit">Entrar</Button>
 <Button variant="quiet">Sair</Button>
@@ -71,8 +82,17 @@ no `src/index.css`.
 </Dropdown>
 ```
 
+Para abrir uma caixa com controles, como a do metrônomo, use o `Popover`. O `Dropdown` é só para
+listas de ações.
+
+A `Sidebar` e o `PageHeader` formam a moldura das telas de quem está logado. Cada tela começa
+com o seu `PageHeader`, e um item novo do menu entra na lista `FEATURES` do `layout.tsx`.
+
+A altura dos controles vem de `--control-size`: 36px com o mouse e 44px no toque.
+
 O `Button` tem seis variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo), `danger`,
 `icon` e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
 desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. Para ligar e
-desligar algo, use o `Toggle`, e para escolher um valor, o `Slider`. Para uma ação sem volta, use o `ConfirmDialog`, como em
+desligar um recurso, use o `Switch`. Para um botão que fica apertado, como o mudo e o solo, use o `Toggle`
+(variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para uma ação sem volta, use o `ConfirmDialog`, como em
 `features/library/delete-music-button.tsx`.

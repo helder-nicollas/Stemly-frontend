@@ -1,12 +1,12 @@
 .tooltip {
   z-index: 30;
   max-width: 260px;
-  padding: 6px 12px;
-  border: 1px solid rgb(255 255 255 / 25%);
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 15px;
+  background: var(--raised);
+  color: var(--text);
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
   animation: fade-in 0.12s;

@@ -1,14 +1,14 @@
 const STEMS: Record<string, { label: string; color: string }> = {
-  vocals: { label: 'Voz', color: 'var(--vocals)' },
-  drums: { label: 'Bateria', color: 'var(--drums)' },
-  bass: { label: 'Baixo', color: 'var(--bass)' },
-  other: { label: 'Outros', color: 'var(--other)' },
+  vocals: { label: 'Voz', color: 'var(--track-vocals)' },
+  drums: { label: 'Bateria', color: 'var(--track-drums)' },
+  bass: { label: 'Baixo', color: 'var(--track-bass)' },
+  other: { label: 'Outros', color: 'var(--track-other)' },
 }
 
 const ORDER = Object.keys(STEMS)
 
 export function stemInfo(type: string) {
-  return STEMS[type] ?? { label: type, color: 'var(--other)' }
+  return STEMS[type] ?? { label: type, color: 'var(--track-other)' }
 }
 
 export function sortStems(types: string[]): string[] {

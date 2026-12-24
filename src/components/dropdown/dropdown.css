@@ -6,8 +6,8 @@
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 12px 32px rgb(27 22 34 / 16%);
+  background: var(--raised);
+  box-shadow: var(--shadow);
   transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   animation: pop-in 0.12s;
 }
@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 0 12px;
   border-radius: 9px;
   outline: none;
@@ -27,7 +27,7 @@
 }
 
 .dropdown-item[data-highlighted] {
-  background: var(--soft);
+  background: var(--raised-hover);
 }
 
 .dropdown-item[data-disabled] {

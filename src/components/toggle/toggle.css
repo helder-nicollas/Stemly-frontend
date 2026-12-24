@@ -1,11 +1,12 @@
 .toggle {
-  min-height: 44px;
-  padding: 0 10px;
-  border: 2px solid var(--ink);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--ink);
-  font-size: 15px;
+  min-width: var(--control-size);
+  min-height: var(--control-size);
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 8px;
+  background: var(--off);
+  color: var(--off-text);
+  font-size: 14px;
   font-weight: 650;
   cursor: pointer;
   user-select: none;
@@ -14,21 +15,49 @@
     scale 0.1s;
 }
 
+/* Usa aria-pressed porque, dentro de um Tooltip, o data-state passa a ser o da dica. */
+/* Cada variante só troca as cores. O comportamento é o mesmo. */
+.toggle-neutral {
+  --off: transparent;
+  --off-hover: var(--tint);
+  --off-text: var(--text);
+  --on: var(--text);
+  --on-hover: var(--text-hover);
+}
+
+.toggle-red {
+  --hue: var(--toggle-red);
+}
+
+.toggle-yellow {
+  --hue: var(--toggle-yellow);
+}
+
+/* Desligado, só um toque da cor. Ligado, a cor inteira. */
+.toggle-red,
+.toggle-yellow {
+  --off: color-mix(in srgb, var(--hue) 20%, transparent);
+  --off-hover: color-mix(in srgb, var(--hue) 34%, transparent);
+  --off-text: color-mix(in srgb, var(--hue) 35%, var(--text));
+  --on: var(--hue);
+  --on-hover: color-mix(in srgb, var(--hue) 85%, var(--text-hover));
+}
+
 .toggle:active {
   scale: 0.96;
 }
 
-.toggle[data-state='on'] {
-  background: var(--ink);
-  color: #fff;
+.toggle[aria-pressed='true'] {
+  background: var(--on);
+  color: var(--on-color);
 }
 
 @media (hover: hover) {
-  .toggle[data-state='off']:hover {
-    background: var(--tint);
+  .toggle[aria-pressed='false']:hover {
+    background: var(--off-hover);
   }
 
-  .toggle[data-state='on']:hover {
-    background: var(--ink-hover);
+  .toggle[aria-pressed='true']:hover {
+    background: var(--on-hover);
   }
 }

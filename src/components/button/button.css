@@ -3,10 +3,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--control-size);
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
@@ -31,15 +31,15 @@
 }
 
 .button-primary {
-  min-height: 52px;
+  min-height: calc(var(--control-size) + 6px);
   padding: 0 20px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--text);
+  color: var(--on-color);
 }
 
 .button-quiet {
-  background: var(--soft);
-  color: var(--ink);
+  background: var(--raised);
+  color: var(--text);
 }
 
 .button-ghost {
@@ -49,39 +49,39 @@
 
 .button-danger {
   padding: 0 16px;
-  background: var(--danger);
-  color: #fff;
+  background: var(--danger-solid);
+  color: var(--text);
 }
 
 .button-icon {
-  width: 44px;
+  width: var(--control-size);
   padding: 0;
   background: transparent;
   color: inherit;
 }
 
 .button-round {
-  width: 56px;
-  height: 56px;
+  width: calc(var(--control-size) + 10px);
+  height: calc(var(--control-size) + 10px);
   padding: 0;
   border-radius: 50%;
-  background: #fff;
-  color: var(--ink);
+  background: var(--raised);
+  color: var(--text);
 }
 
 /* Só com mouse. No celular, o hover ficaria preso depois do toque. */
 @media (hover: hover) {
   .button-primary:hover:not([aria-disabled]) {
-    background: var(--ink-hover);
+    background: var(--text-hover);
   }
 
   .button-quiet:hover:not([aria-disabled]),
   .button-quiet[data-state='open'] {
-    background: var(--soft-hover);
+    background: var(--raised-hover);
   }
 
   .button-danger:hover:not([aria-disabled]) {
-    background: var(--danger-hover);
+    background: var(--danger-solid-hover);
   }
 
   .button-ghost:hover:not([aria-disabled]),
@@ -91,7 +91,7 @@
   }
 
   .button-round:hover:not([aria-disabled]) {
-    background: var(--soft-hover);
+    background: var(--raised-hover);
     scale: 1.06;
   }
 }

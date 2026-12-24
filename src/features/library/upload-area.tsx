@@ -50,7 +50,7 @@ export function UploadArea() {
           onChange={handleChange}
           disabled={upload.isPending}
         />
-        <Upload size={32} aria-hidden="true" />
+        <Upload size={26} aria-hidden="true" />
         {upload.isPending ? (
           <>
             <strong>{percent < 100 ? `Enviando, ${percent}%` : 'Conferindo o áudio…'}</strong>

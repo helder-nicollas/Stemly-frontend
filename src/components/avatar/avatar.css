@@ -2,11 +2,11 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--drums);
-  color: var(--ink);
-  font-size: 14px;
+  color: var(--on-color);
+  font-size: 13px;
   font-weight: 750;
 }

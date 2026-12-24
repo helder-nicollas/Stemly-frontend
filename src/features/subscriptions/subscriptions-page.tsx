@@ -1,7 +1,10 @@
+import { PageHeader } from '../../components/page-header/page-header'
+
 export function SubscriptionsPage() {
   return (
-    <main className="page">
-      <h1>Assinaturas</h1>
-    </main>
+    <>
+      <PageHeader title="Assinaturas" />
+      <main className="page" />
+    </>
   )
 }

@@ -1,12 +1,32 @@
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px clamp(16px, 5vw, 32px);
-  border-bottom: 1px solid var(--line);
+/* A sidebar e o cabeçalho dividem a mesma superfície e formam uma moldura só. */
+.layout {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: var(--surface);
 }
 
-.topbar a {
-  text-decoration: none;
+.sidebar-footer .button {
+  gap: 2px;
+  padding: 0 4px;
+}
+
+.layout-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-content > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
 }

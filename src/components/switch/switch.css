@@ -1,0 +1,48 @@
+.switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--control-size);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.15s, background 0.15s;
+}
+
+/* Ligado, a bolinha muda de lado e de cor: o estado não depende só da cor. */
+.switch[data-state="checked"] {
+  border-color: var(--other);
+  background: var(--other);
+}
+
+.switch[data-state="checked"] .switch-thumb {
+  background: var(--on-color);
+  transform: translateX(16px);
+}
+
+@media (hover: hover) {
+  .switch-field:hover .switch[data-state="unchecked"] .switch-thumb {
+    background: var(--text);
+  }
+}

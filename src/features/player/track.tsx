@@ -3,6 +3,7 @@ import { type CSSProperties, type MouseEvent, memo } from 'react'
 import { Button } from '../../components/button/button'
 import { Slider } from '../../components/slider/slider'
 import { Toggle } from '../../components/toggle/toggle'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import { formatDuration } from '../../helpers/format'
 import { stemInfo } from './stems'
 
@@ -49,21 +50,29 @@ export const Track = memo(function Track({
     >
       <div className="track-controls">
         <h2>{label}</h2>
-        <Toggle
-          pressed={state.isMuted}
-          onPressedChange={(isMuted) => onChange(type, { isMuted })}
-        >
-          Mudo
-        </Toggle>
-        <Toggle
-          pressed={state.isSolo}
-          onPressedChange={(isSolo) => onChange(type, { isSolo })}
-        >
-          Solo
-        </Toggle>
+        <Tooltip text="Mudo">
+          <Toggle
+            variant="red"
+            aria-label="Mudo"
+            pressed={state.isMuted}
+            onPressedChange={(isMuted) => onChange(type, { isMuted })}
+          >
+            M
+          </Toggle>
+        </Tooltip>
+        <Tooltip text="Solo">
+          <Toggle
+            variant="yellow"
+            aria-label="Solo"
+            pressed={state.isSolo}
+            onPressedChange={(isSolo) => onChange(type, { isSolo })}
+          >
+            S
+          </Toggle>
+        </Tooltip>
         <Button asChild variant="icon" tooltip="Baixar em WAV">
           <a href={downloadUrl} aria-label={`Baixar ${label} em WAV`}>
-            <Download size={20} aria-hidden="true" />
+            <Download size={18} aria-hidden="true" />
           </a>
         </Button>
         <div className="track-volume">

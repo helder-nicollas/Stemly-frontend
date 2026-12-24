@@ -1,7 +1,10 @@
+import { PageHeader } from '../../components/page-header/page-header'
+
 export function AccountPage() {
   return (
-    <main className="page">
-      <h1>Minha conta</h1>
-    </main>
+    <>
+      <PageHeader title="Minha conta" />
+      <main className="page" />
+    </>
   )
 }

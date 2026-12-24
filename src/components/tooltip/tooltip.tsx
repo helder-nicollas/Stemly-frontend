@@ -1,15 +1,16 @@
 import { Tooltip as RadixTooltip } from 'radix-ui'
-import type { FocusEvent, ReactElement } from 'react'
+import type { ComponentProps, FocusEvent, ReactElement } from 'react'
 import './tooltip.css'
 
 type Props = {
   /** Sem texto, só mostra o elemento de dentro. */
   text?: string
+  side?: ComponentProps<typeof RadixTooltip.Content>['side']
   children: ReactElement
 }
 
 /** Dica curta. Precisa do `Tooltip.Provider`, que está no `main.tsx`. */
-export function Tooltip({ text, children }: Props) {
+export function Tooltip({ text, side, children }: Props) {
   if (!text) return children
   return (
     <RadixTooltip.Root>
@@ -17,7 +18,12 @@ export function Tooltip({ text, children }: Props) {
         {children}
       </RadixTooltip.Trigger>
       <RadixTooltip.Portal>
-        <RadixTooltip.Content className="tooltip" sideOffset={6} collisionPadding={8}>
+        <RadixTooltip.Content
+          className="tooltip"
+          side={side}
+          sideOffset={6}
+          collisionPadding={8}
+        >
           {text}
         </RadixTooltip.Content>
       </RadixTooltip.Portal>

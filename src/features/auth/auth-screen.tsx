@@ -25,7 +25,7 @@ export function AuthScreen({ title, children }: { title: string; children: React
             key={seed}
             viewBox="0 0 560 100"
             preserveAspectRatio="none"
-            style={{ background: color }}
+            style={{ color }}
           >
             {bars(seed).map((height, i) => (
               <rect key={i} x={i * 10 + 2} y={50 - height / 2} width="5" height={height} rx="2.5" />

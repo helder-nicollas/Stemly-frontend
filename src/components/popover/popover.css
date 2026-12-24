@@ -1,0 +1,16 @@
+.popover {
+  z-index: 10;
+  width: 264px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  transform-origin: var(--radix-popover-content-transform-origin);
+  animation: pop-in 0.12s;
+}
+
+/* Aberta com o teclado ou não, o foco fica no primeiro controle, e não na caixa. */
+.popover:focus {
+  outline: none;
+}

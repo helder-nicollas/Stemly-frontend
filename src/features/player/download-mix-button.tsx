@@ -16,7 +16,7 @@ export function DownloadMixButton({ separationId, volumes }: Props) {
     },
   })
   const isSilent = Object.values(volumes).every((volume) => volume === 0)
-  const label = download.isPending ? 'Preparando…' : 'Baixar mixagem'
+  const label = download.isPending ? 'Preparando…' : 'Exportar'
 
   return (
     <>
@@ -29,7 +29,7 @@ export function DownloadMixButton({ separationId, volumes }: Props) {
         onClick={() => download.mutate()}
       >
         <Download size={20} aria-hidden="true" />
-        <span className="download-mix-label">{label}</span>
+        <span className="transport-label">{label}</span>
       </Button>
       {download.error && <Message>{download.error.message}</Message>}
     </>
