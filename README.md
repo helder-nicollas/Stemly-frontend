@@ -48,7 +48,7 @@ src/
     account/           minha conta
     auth/              cadastro, login e logout
     library/           envio e lista de músicas
-    player/            player com as faixas
+    player/            player com as faixas e o metrônomo
     subscriptions/     assinaturas
 ```
 

@@ -1,4 +1,6 @@
 import { ApiError } from '../../shared/api'
+import { createClickTrack } from './click-track'
+import type { Rhythm } from './use-music'
 
 const SAMPLE_RATE = 44100
 const START_DELAY = 0.05
@@ -21,6 +23,10 @@ export class StemPlayer {
   private gains = new Map<string, GainNode>()
   private master = this.context.createGain()
   private peakTimer = 0
+  private mixPeak = 0
+  private clickTrack: AudioBuffer | null = null
+  private metronome = this.context.createGain()
+  private metronomeVolume = 0
   private sources: AudioBufferSourceNode[] = []
   private startedAt = 0
   private offset = 0
@@ -28,6 +34,8 @@ export class StemPlayer {
 
   constructor() {
     this.master.connect(this.context.destination)
+    this.metronome.gain.value = 0
+    this.metronome.connect(this.master)
   }
 
   async load(
@@ -92,8 +100,21 @@ export class StemPlayer {
     // baixado, tudo abaixa por igual. A conta espera a pessoa parar de mexer.
     clearTimeout(this.peakTimer)
     this.peakTimer = window.setTimeout(() => {
-      this.fade(this.master, SAFE_PEAK / Math.max(findMixPeak(this.buffers, volumes), SAFE_PEAK))
+      this.mixPeak = findMixPeak(this.buffers, volumes)
+      this.limitPeak()
     }, PEAK_DELAY_MS)
+  }
+
+  /** Prepara os cliques. Vale a partir do próximo play ou mudança de posição. */
+  setRhythm(rhythm: Rhythm): void {
+    this.clickTrack = createClickTrack(this.context, rhythm, this.duration)
+  }
+
+  /** O clique toca sempre, junto com as faixas. Desligar é deixar o volume em 0. */
+  setMetronomeVolume(volume: number): void {
+    this.metronomeVolume = volume
+    this.fade(this.metronome, volume)
+    this.limitPeak()
   }
 
   /** Os picos de volume de cada faixa, na mesma escala, para desenhar as ondas. */
@@ -112,6 +133,12 @@ export class StemPlayer {
     void this.context.close()
   }
 
+  /** Conta o pior caso: um clique no ponto mais alto da música. */
+  private limitPeak(): void {
+    const peak = this.mixPeak + this.metronomeVolume
+    this.fade(this.master, SAFE_PEAK / Math.max(peak, SAFE_PEAK))
+  }
+
   private fade(node: GainNode, volume: number): void {
     // Uma transição curta evita o estalo de uma mudança brusca de volume.
     node.gain.setTargetAtTime(volume, this.context.currentTime, FADE)
@@ -121,12 +148,16 @@ export class StemPlayer {
     if (this.isPlaying) return
     if (this.offset >= this.duration) this.offset = 0
     this.startedAt = this.context.currentTime + START_DELAY
-    const sources = [...this.buffers].map(([type, buffer]) => {
+    const play = (buffer: AudioBuffer, output: GainNode) => {
       const source = new AudioBufferSourceNode(this.context, { buffer })
-      source.connect(this.gains.get(type)!)
+      source.connect(output)
       source.start(this.startedAt, this.offset)
       return source
-    })
+    }
+    const sources = [...this.buffers].map(([type, buffer]) =>
+      play(buffer, this.gains.get(type)!),
+    )
+    if (this.clickTrack) sources.push(play(this.clickTrack, this.metronome))
     sources[0].onended = () => {
       // Este evento também dispara no stop(), que troca a lista antes.
       if (this.sources !== sources) return

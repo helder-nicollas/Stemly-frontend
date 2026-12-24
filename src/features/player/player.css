@@ -23,6 +23,26 @@
   accent-color: var(--ink);
 }
 
+.metronome {
+  display: grid;
+  grid-template-columns: auto 280px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px clamp(16px, 5vw, 32px);
+  background: var(--soft);
+}
+
+.metronome .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metronome p {
+  margin: 0;
+  color: var(--muted);
+}
+
 .track {
   display: grid;
   grid-template-columns: 340px minmax(0, 1fr);
@@ -49,7 +69,8 @@
   font-size: 22px;
 }
 
-.track-volume {
+.track-volume,
+.metronome-volume {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr) 44px;
@@ -57,7 +78,12 @@
   gap: 12px;
 }
 
-.track-volume span {
+.metronome-volume {
+  grid-column: auto;
+}
+
+.track-volume span,
+.metronome-volume span {
   font-size: 15px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
@@ -91,7 +117,7 @@
 
 /* A linha e o tempo sob o mouse, preenchidos em handleWaveMove. */
 @media (hover: hover) {
-  .wave:hover::before {
+  .wave[data-time]:hover::before {
     position: absolute;
     z-index: 1;
     inset: 0 auto 0 var(--pointer, 0%);
@@ -101,7 +127,7 @@
     pointer-events: none;
   }
 
-  .wave:hover::after {
+  .wave[data-time]:hover::after {
     position: absolute;
     z-index: 1;
     top: 8px;
@@ -153,6 +179,14 @@
 @media (max-width: 760px) {
   .track {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metronome {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .metronome p {
+    grid-column: 1 / -1;
   }
 
   .track-controls {

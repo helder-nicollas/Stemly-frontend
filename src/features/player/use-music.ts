@@ -12,10 +12,14 @@ const separationSchema = z.object({
 const musicSchema = z.object({
   id: z.uuid(),
   title: z.string(),
+  // Segundos de cada batida. null: sem análise. Lista vazia: música sem batida.
+  beats: z.array(z.number()).nullable(),
+  downbeats: z.array(z.number()).nullable(),
   separations: z.array(separationSchema),
 })
 
 export type Separation = z.infer<typeof separationSchema>
+export type Rhythm = Pick<z.infer<typeof musicSchema>, 'beats' | 'downbeats'>
 
 export function useMusic(musicId: string) {
   return useQuery({

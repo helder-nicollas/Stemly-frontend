@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DownloadMixButton } from './download-mix-button'
+import { Metronome } from './metronome'
 import { Track, type TrackState } from './track'
 import { Transport } from './transport'
-import { stemUrl } from './use-music'
+import { type Rhythm, stemUrl } from './use-music'
 import type { LoadedPlayer } from './use-stem-player'
 
-type Props = LoadedPlayer & { separationId: string; stems: string[] }
+type Props = LoadedPlayer & { separationId: string; stems: string[]; rhythm: Rhythm }
 
 const INITIAL: TrackState = { volume: 1, isMuted: false, isSolo: false }
 
-export function Deck({ player, peaks, separationId, stems }: Props) {
+export function Deck({ player, peaks, separationId, stems, rhythm }: Props) {
   const deckRef = useRef<HTMLDivElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [tracks, setTracks] = useState<Record<string, TrackState>>(() =>
@@ -33,6 +34,8 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
   )
 
   useEffect(() => player.setVolumes(volumes), [player, volumes])
+
+  useEffect(() => player.setRhythm(rhythm), [player, rhythm])
 
   const toggle = useCallback(async () => {
     if (player.isPlaying) player.pause()
@@ -67,6 +70,7 @@ export function Deck({ player, peaks, separationId, stems }: Props) {
 
   return (
     <div className="deck" ref={deckRef}>
+      <Metronome player={player} rhythm={rhythm} />
       {stems.map((type) => (
         <Track
           key={type}
