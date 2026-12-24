@@ -12,7 +12,7 @@ export function DeleteMusicButton({ music }: { music: MusicSummary }) {
     <ConfirmDialog
       trigger={
         <Button
-          variant="icon"
+          variant="icon-danger"
           aria-label={`Apagar ${music.title}`}
           tooltip="Apagar"
           disabledReason={isProcessing ? 'Espere a separação terminar para apagar' : undefined}

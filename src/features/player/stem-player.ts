@@ -90,7 +90,10 @@ export class StemPlayer {
     const wasPlaying = this.isPlaying
     this.stop()
     this.offset = Math.min(Math.max(time, 0), this.duration)
-    if (wasPlaying) this.start()
+    if (!wasPlaying) return
+    // No fim não há mais o que tocar. O start() recomeçaria a música do zero.
+    if (this.offset < this.duration) this.start()
+    else this.handleEnd()
   }
 
   setVolumes(volumes: Record<string, number>): void {

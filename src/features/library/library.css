@@ -83,9 +83,12 @@
 }
 
 .musics li {
+  position: relative;
   display: flex;
+  isolation: isolate;
   align-items: center;
   gap: 8px;
+  padding-right: 8px;
 }
 
 .musics li + li {
@@ -103,8 +106,13 @@
   text-decoration: none;
 }
 
-a.music {
+/* Estica o link até as bordas do item, por trás do botão de apagar. */
+a.music::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   border-radius: 12px;
+  content: '';
   transition: background 0.15s;
 }
 
@@ -113,7 +121,7 @@ a.music svg {
 }
 
 @media (hover: hover) {
-  a.music:hover {
+  .musics li:hover a.music::after {
     background: var(--surface);
   }
 

@@ -7,9 +7,10 @@ import './button.css'
 type Props = Omit<ComponentProps<'button'>, 'className' | 'disabled' | 'title'> & {
   /**
    * primary: ação principal. quiet: ação discreta. ghost: ação discreta, sem fundo.
-   * danger: ação sem volta. icon: ícone discreto. round: ícone em destaque.
+   * danger: ação sem volta. icon: ícone discreto. icon-danger: ícone de uma ação sem volta,
+   * vermelho só no hover e no foco. round: ícone em destaque.
    */
-  variant?: 'primary' | 'quiet' | 'ghost' | 'danger' | 'icon' | 'round'
+  variant?: 'primary' | 'quiet' | 'ghost' | 'danger' | 'icon' | 'icon-danger' | 'round'
   /** Dá o visual do botão ao elemento de dentro, como um link. */
   asChild?: boolean
   /** Troca o ícone por um giro e ignora novos cliques. */

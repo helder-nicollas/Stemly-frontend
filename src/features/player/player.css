@@ -238,8 +238,27 @@
     background: var(--bg);
 }
 
-.transport > .button-round {
+.transport-controls {
+    display: flex;
     grid-area: play;
+    align-items: center;
+    gap: 12px;
+}
+
+/* O número fica no meio da seta. */
+.skip-icon {
+    display: grid;
+    place-items: center;
+}
+
+.skip-icon > * {
+    grid-area: 1 / 1;
+}
+
+.skip-icon span {
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
 }
 
 .transport-actions {
@@ -291,9 +310,17 @@
         grid-template-areas:
             ". play actions"
             "seek seek seek";
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        gap: 0 16px;
+        grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+        gap: 0 8px;
         padding-block: 12px 4px;
+    }
+
+    .transport-controls {
+        gap: 0;
+    }
+
+    .transport-actions {
+        gap: 4px;
     }
 
     .transport-label {

@@ -13,6 +13,7 @@
   user-select: none;
   transition:
     background 0.15s,
+    color 0.15s,
     scale 0.1s;
 }
 
@@ -53,7 +54,8 @@
   color: var(--text);
 }
 
-.button-icon {
+.button-icon,
+.button-icon-danger {
   width: var(--control-size);
   padding: 0;
   background: transparent;
@@ -67,6 +69,12 @@
   border-radius: 50%;
   background: var(--raised);
   color: var(--text);
+}
+
+/* Discreto em repouso. O vermelho avisa quando a pessoa chega perto da ação. */
+.button-icon-danger:is(:focus-visible, :active, [data-state='open']):not([aria-disabled]) {
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 /* Só com mouse. No celular, o hover ficaria preso depois do toque. */
@@ -88,6 +96,11 @@
   .button-ghost[data-state='open'],
   .button-icon:hover:not([aria-disabled]) {
     background: var(--tint);
+  }
+
+  .button-icon-danger:hover:not([aria-disabled]) {
+    background: var(--danger-soft);
+    color: var(--danger);
   }
 
   .button-round:hover:not([aria-disabled]) {

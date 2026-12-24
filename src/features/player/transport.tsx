@@ -1,9 +1,11 @@
-import { Pause, Play } from 'lucide-react'
+import { Pause, Play, RotateCcw, RotateCw } from 'lucide-react'
 import { type ReactNode, type RefObject, useEffect, useState } from 'react'
 import { Button } from '../../components/button/button'
 import { Slider } from '../../components/slider/slider'
 import { formatDuration } from '../../helpers/format'
 import type { StemPlayer } from './stem-player'
+
+const SKIP_SECONDS = 10
 
 type Props = {
   player: StemPlayer
@@ -31,14 +33,18 @@ export function Transport({ player, isPlaying, onToggle, deckRef, children }: Pr
 
   return (
     <div className="transport">
-      <Button
-        variant="round"
-        onClick={onToggle}
-        aria-label={isPlaying ? 'Pausar' : 'Tocar'}
-        tooltip={isPlaying ? 'Pausar (espaço)' : 'Tocar (espaço)'}
-      >
-        {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
-      </Button>
+      <div className="transport-controls">
+        <SkipButton player={player} seconds={-SKIP_SECONDS} />
+        <Button
+          variant="round"
+          onClick={onToggle}
+          aria-label={isPlaying ? 'Pausar' : 'Tocar'}
+          tooltip={isPlaying ? 'Pausar (espaço)' : 'Tocar (espaço)'}
+        >
+          {isPlaying ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+        </Button>
+        <SkipButton player={player} seconds={SKIP_SECONDS} />
+      </div>
       <div className="transport-seek">
         <span>{formatDuration(time)}</span>
         <Slider
@@ -53,5 +59,24 @@ export function Transport({ player, isPlaying, onToggle, deckRef, children }: Pr
       </div>
       {children}
     </div>
+  )
+}
+
+/** Com segundos negativos, volta. O player para nos limites da música. */
+function SkipButton({ player, seconds }: { player: StemPlayer; seconds: number }) {
+  const label = `${seconds < 0 ? 'Voltar' : 'Avançar'} ${Math.abs(seconds)} segundos`
+  const Icon = seconds < 0 ? RotateCcw : RotateCw
+  return (
+    <Button
+      variant="icon"
+      onClick={() => player.seek(player.currentTime + seconds)}
+      aria-label={label}
+      tooltip={label}
+    >
+      <span className="skip-icon" aria-hidden="true">
+        <Icon size={28} strokeWidth={1.75} />
+        <span>{Math.abs(seconds)}</span>
+      </span>
+    </Button>
   )
 }

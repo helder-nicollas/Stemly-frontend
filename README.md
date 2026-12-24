@@ -90,8 +90,8 @@ com o seu `PageHeader`, e um item novo do menu entra na lista `FEATURES` do `lay
 
 A altura dos controles vem de `--control-size`: 36px com o mouse e 44px no toque.
 
-O `Button` tem seis variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo), `danger`,
-`icon` e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
+O `Button` tem sete variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo), `danger`,
+`icon`, `icon-danger` (vermelho só no hover e no foco) e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
 desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. Para ligar e
 desligar um recurso, use o `Switch`. Para um botão que fica apertado, como o mudo e o solo, use o `Toggle`
 (variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para uma ação sem volta, use o `ConfirmDialog`, como em
