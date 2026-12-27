@@ -10,7 +10,7 @@ export function LibraryPage() {
   return (
     <>
       <PageHeader title="Suas músicas" />
-      <main className="page">
+      <main className="page library">
         <UploadArea />
         {error && <Message>{error.message}</Message>}
         {musics && musics.length > 0 && <MusicList musics={musics} />}

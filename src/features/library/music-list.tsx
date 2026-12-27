@@ -1,6 +1,10 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Search } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
+import { Input } from '../../components/input/input'
+import { Select } from '../../components/select/select'
 import { formatDate, formatDuration } from '../../helpers/format'
+import { arrangeMusics, type MusicOrder } from './arrange-musics'
 import { DeleteMusicButton } from './delete-music-button'
 import type { MusicSummary, SeparationStatus } from './schemas'
 
@@ -11,16 +15,44 @@ const STATUS: Record<SeparationStatus, string> = {
   failed: 'Não deu certo. Envie de novo',
 }
 
+const ORDERS: Record<MusicOrder, string> = {
+  newest: 'Mais recentes',
+  oldest: 'Mais antigas',
+  'title-asc': 'Título (A–Z)',
+  'title-desc': 'Título (Z–A)',
+}
+
 export function MusicList({ musics }: { musics: MusicSummary[] }) {
+  const [search, setSearch] = useState('')
+  const [order, setOrder] = useState<MusicOrder>('newest')
+  const visible = arrangeMusics(musics, search, order)
   return (
-    <ul className="musics">
-      {musics.map((music) => (
-        <li key={music.id}>
-          <MusicRow music={music} />
-          <DeleteMusicButton music={music} />
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className="musics-controls">
+        <Input
+          label="Buscar pelo título"
+          type="search"
+          icon={Search}
+          autoComplete="off"
+          placeholder="Ex. Minha música"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+        />
+        <Select label="Ordenar por" options={ORDERS} value={order} onChange={setOrder} />
+      </div>
+      <p className="musics-none" role="status">
+        {visible.length === 0 && 'Nenhuma música com esse título.'}
+      </p>
+      {/* A key recria a lista ao trocar a ordem, para ela voltar ao topo. */}
+      <ul key={order} className="musics">
+        {visible.map((music) => (
+          <li key={music.id}>
+            <MusicRow music={music} />
+            <DeleteMusicButton music={music} />
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 

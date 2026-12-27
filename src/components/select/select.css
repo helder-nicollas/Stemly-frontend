@@ -1,0 +1,46 @@
+.select {
+  display: grid;
+  gap: 6px;
+}
+
+.select label {
+  font-weight: 600;
+}
+
+.select-field {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+
+.select select {
+  min-height: calc(var(--control-size) + 6px);
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.15s;
+}
+
+.select svg {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .select select:hover {
+    border-color: var(--text-muted);
+  }
+}
+
+.select select:focus {
+  border-color: var(--focus);
+  outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
+  outline-offset: 0;
+}

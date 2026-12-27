@@ -76,8 +76,57 @@
   font-size: 16px;
 }
 
+.musics-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* A lista rola sozinha, e o envio, a busca e a ordem ficam sempre à vista. Em uma tela
+   baixa, como a do celular deitado, sobraria pouco espaço, então rola a página inteira. */
+@media (min-height: 620px) {
+  .layout-content > .library {
+    /* No celular, o menu fica no topo e ocupa mais 56px. */
+    --menu-height: 0px;
+    flex: none;
+    height: calc(100dvh - var(--header-height) - var(--menu-height));
+    padding-bottom: 0;
+  }
+
+  .library > :not(.musics) {
+    flex: none;
+  }
+
+  .library .musics {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 24px;
+    overflow-y: auto;
+  }
+
+  /* Por fora do item, o contorno do foco seria cortado pela borda da lista. */
+  .library .musics :focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (min-height: 620px) and (max-width: 760px) {
+  .layout-content > .library {
+    --menu-height: 56px;
+  }
+}
+
+.musics-none {
+  margin: 16px 0 0;
+}
+
+.musics-none:empty {
+  margin: 0;
+}
+
 .musics {
-  margin: 32px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -177,6 +226,10 @@ a.music svg {
 }
 
 @media (max-width: 560px) {
+  .musics-controls {
+    gap: 8px;
+  }
+
   .music {
     grid-template-columns: minmax(0, 1fr) 22px;
   }
