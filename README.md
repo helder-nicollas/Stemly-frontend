@@ -48,7 +48,7 @@ src/
     account/           minha conta
     auth/              cadastro, login e logout
     library/           envio e lista de músicas
-    player/            player com as faixas e o metrônomo
+    player/            player com as faixas, a linha do tempo e o metrônomo
     subscriptions/     assinaturas
 ```
 
@@ -67,6 +67,17 @@ Limites conhecidos: um trecho com click de menos de 128 batidas fica mudo, e uma
 muito firme pode passar como se tivesse click.
 
 Os valores ficam em `src/features/player/tempo.ts`.
+
+## Linha do tempo
+
+Fica acima das faixas e usa os mesmos trechos do metrônomo.
+
+- **Cabeçalho:** o BPM de cada trecho. Clicar leva ao começo dele.
+- **BPM indefinido:** listras no lugar da régua, porque ali os compassos não são confiáveis.
+- **Régua e linhas:** seguem os compassos, e não os segundos. A quantidade depende da largura
+  da tela: a distância mínima entre elas fica em `src/features/player/bars.ts`.
+- **Celular:** só o cabeçalho e a régua. As linhas passariam por cima dos controles.
+- **Música sem batidas:** a linha do tempo não aparece.
 
 ## Design system
 

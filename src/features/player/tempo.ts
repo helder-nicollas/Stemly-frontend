@@ -1,6 +1,9 @@
 /** Um trecho em que as batidas seguem um andamento fixo, como em uma gravação com click. */
 export type TempoSection = { start: number; end: number; bpm: number }
 
+/** Um pedaço da música. Sem BPM, o andamento é solto. */
+export type TempoStretch = { start: number; end: number; bpm: number | null }
+
 // Um trecho mais curto não prova que o andamento é fixo: uma banda firme também o segura.
 const MIN_BEATS = 128
 // Quanto uma batida pode fugir, em segundos, de onde um click constante cairia.
@@ -11,7 +14,7 @@ const MAX_OFF = 0.1
 const LOST_BEATS = 8
 
 /** Procura cada trecho fixo. O que sobra é solto, e nele não há BPM nem click. */
-export function findTempoSections(beats: number[]): TempoSection[] {
+export function findTempoSections(beats: number[], duration: number): TempoSection[] {
   const sections: TempoSection[] = []
   let first = 0
   while (first + MIN_BEATS <= beats.length) {
@@ -42,7 +45,25 @@ export function findTempoSections(beats: number[]): TempoSection[] {
     })
     first = last + 1
   }
+  // O silêncio depois da última batida também faz parte do trecho.
+  const final = sections.at(-1)
+  if (final && final.end === beats.at(-1)) final.end = duration
   return sections
+}
+
+/** Completa os trechos fixos com os soltos, para cobrir a música inteira. */
+export function fillLooseStretches(sections: TempoSection[], duration: number): TempoStretch[] {
+  const stretches: TempoStretch[] = []
+  let covered = 0
+  for (const section of sections) {
+    if (section.start > covered) {
+      stretches.push({ start: covered, end: section.start, bpm: null })
+    }
+    stretches.push(section)
+    covered = section.end
+  }
+  if (covered < duration) stretches.push({ start: covered, end: duration, bpm: null })
+  return stretches
 }
 
 /** Só os tempos dentro de um trecho fixo, para o metrônomo ficar mudo no resto. */

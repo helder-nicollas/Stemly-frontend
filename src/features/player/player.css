@@ -16,6 +16,7 @@
     --controls-width: 220px;
     /* A borda do painel fica no meio deste espaço. */
     --controls-gap: 40px;
+    --tempo-header-height: 24px;
     position: relative;
     display: flex;
     flex: 1;
@@ -46,6 +47,11 @@
     inset: 12px var(--gutter) 0
         calc(var(--gutter) + var(--controls-width) + var(--controls-gap));
     pointer-events: none;
+}
+
+/* Com a linha do tempo, a ponta fica na régua, sem cobrir os trechos. */
+.timeline + .playhead {
+    top: calc(24px + var(--tempo-header-height));
 }
 
 .playhead::before,
@@ -342,6 +348,11 @@
 }
 
 @media (max-width: 760px) {
+    /* No toque, o trecho precisa ser mais alto. */
+    .tracks {
+        --tempo-header-height: 36px;
+    }
+
     .track {
         grid-template-columns: minmax(0, 1fr);
         gap: 0;

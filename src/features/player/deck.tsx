@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DownloadMixButton } from './download-mix-button'
 import { Metronome } from './metronome'
-import { findTempoSections, keepSteady } from './tempo'
 import { RepeatToggle } from './repeat-toggle'
+import { Timeline } from './timeline'
 import { Track, type TrackState } from './track'
 import { Transport } from './transport'
 import { type Music, stemUrl } from './use-music'
+import { useRhythm } from './use-rhythm'
 import type { LoadedPlayer } from './use-stem-player'
 
 type Props = LoadedPlayer & { separationId: string; stems: string[]; music: Music }
@@ -37,15 +38,7 @@ export function Deck({ player, peaks, separationId, stems, music }: Props) {
 
   useEffect(() => player.setVolumes(volumes), [player, volumes])
 
-  const { beats, downbeats } = music
-  const sections = useMemo(() => findTempoSections(beats ?? []), [beats])
-
-  useEffect(() => {
-    player.setRhythm({
-      beats: keepSteady(beats ?? [], sections),
-      downbeats: keepSteady(downbeats ?? [], sections),
-    })
-  }, [player, beats, downbeats, sections])
+  const { sections, bars } = useRhythm(player, music)
 
   const toggle = useCallback(async () => {
     if (player.isPlaying) player.pause()
@@ -78,24 +71,34 @@ export function Deck({ player, peaks, separationId, stems, music }: Props) {
     [player],
   )
 
+  const trackList = (
+    <div className="track-list">
+      {stems.map((type) => (
+        <Track
+          key={type}
+          type={type}
+          peaks={peaks[type]}
+          duration={player.duration}
+          state={tracks[type]}
+          isAudible={isAudible(type)}
+          downloadUrl={`${stemUrl(separationId, type)}?download=true`}
+          onChange={changeTrack}
+          onSeek={seekTo}
+        />
+      ))}
+    </div>
+  )
+
   return (
     <div className="deck" ref={deckRef}>
       <div className="tracks">
-        <div className="track-list">
-          {stems.map((type) => (
-            <Track
-              key={type}
-              type={type}
-              peaks={peaks[type]}
-              duration={player.duration}
-              state={tracks[type]}
-              isAudible={isAudible(type)}
-              downloadUrl={`${stemUrl(separationId, type)}?download=true`}
-              onChange={changeTrack}
-              onSeek={seekTo}
-            />
-          ))}
-        </div>
+        {music.beats?.length ? (
+          <Timeline sections={sections} bars={bars} duration={player.duration} onSeek={seekTo}>
+            {trackList}
+          </Timeline>
+        ) : (
+          trackList
+        )}
         <div className="playhead" aria-hidden="true" />
       </div>
       <div className="">
