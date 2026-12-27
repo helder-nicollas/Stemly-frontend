@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { separationStatus } from '@/shared/schemas'
 
-export const MAX_SIZE_MB = 100
+export const MAX_SIZE_MB = 50
 
 export const musicListSchema = z.array(
   z.object({
