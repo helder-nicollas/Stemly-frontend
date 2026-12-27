@@ -79,12 +79,9 @@ Uma feature não importa de outra. O que serve a mais de uma vai para `src/compo
 
 ## Minha conta
 
-A tela está pronta, mas o backend ainda não tem estas rotas. Até lá, cada bloco mostra o erro
-que a API devolver.
-
 | Rota | Envia | Recebe |
 |---|---|---|
-| `GET /auth/me` | | o de hoje, mais `created_at` |
+| `GET /auth/me` | | `id`, `name`, `email`, `created_at` |
 | `PATCH /account` | `name` | o usuário atualizado, como em `/auth/me` |
 | `GET /account/usage` | | `musics_count`, `storage_bytes` |
 | `POST /account/delete` | `password` | 204, e apaga o cookie de login |

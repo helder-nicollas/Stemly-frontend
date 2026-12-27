@@ -15,8 +15,7 @@ export const userSchema = z.object({
   id: z.uuid(),
   name: z.string(),
   email: z.string(),
-  // Opcional até o backend enviar a data.
-  created_at: z.string().optional(),
+  created_at: z.string(),
 })
 
 export const separationStatus = z.enum(['queued', 'processing', 'completed', 'failed'])

@@ -10,7 +10,7 @@ export function AccountIdentity({ user }: { user: User }) {
       <div>
         <strong>{user.name}</strong>
         <p>{user.email}</p>
-        {user.created_at && <small>Na Stemly desde {formatDate(user.created_at)}</small>}
+        <small>Na Stemly desde {formatDate(user.created_at)}</small>
       </div>
     </div>
   )
