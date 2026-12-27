@@ -2,11 +2,12 @@ import { useMemo } from 'react'
 import { useParams } from 'react-router'
 import { Message } from '../../components/message/message'
 import { PageHeader } from '../../components/page-header/page-header'
-import { sortStems } from './stems'
-import { Deck } from './deck'
-import './player.css'
-import { type Music, type Separation, useMusic } from './use-music'
-import { useStemPlayer } from './use-stem-player'
+import { Deck } from './components/deck'
+import { useMusic } from './hooks/use-music'
+import { useStemPlayer } from './hooks/use-stem-player'
+import type { Music, Separation } from './utils/schemas'
+import { sortStems } from './utils/stems'
+import './player-page.css'
 
 export function PlayerPage() {
   const { musicId = '' } = useParams()

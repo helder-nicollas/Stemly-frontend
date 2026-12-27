@@ -1,0 +1,88 @@
+/* A largura de cada trecho é proporcional à duração, com flex-grow. */
+.tempo-header {
+    display: flex;
+    height: var(--tempo-header-height);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tempo-header li {
+    flex: 0 1 0;
+    min-width: 0;
+}
+
+/* O texto muda com a largura do próprio trecho, não da tela. */
+.tempo-header button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0 0 0 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: var(--raised);
+    box-shadow: inset 2px 0 var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    container-type: inline-size;
+    transition: background-color 0.15s;
+}
+
+.tempo-header button:hover {
+    background-color: var(--raised-hover);
+}
+
+.tempo-header button:focus-visible {
+    outline-offset: -2px;
+}
+
+.tempo-header button[data-loose] {
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--drums) 15%, transparent) 0 4px,
+        transparent 4px 9px
+    );
+    box-shadow: inset 2px 0 var(--drums);
+    color: var(--drums);
+}
+
+.tempo-header button[data-loose]:hover {
+    background-color: var(--raised);
+}
+
+.tempo-short {
+    display: none;
+}
+
+/* "BPM indefinido" ocupa mais espaço do que "120 BPM", então encurta antes. */
+@container (width < 88px) {
+    [data-loose] .tempo-name {
+        display: none;
+    }
+
+    [data-loose] .tempo-short {
+        display: inline;
+    }
+}
+
+@container (width < 52px) {
+    .tempo-name {
+        display: none;
+    }
+
+    .tempo-short {
+        display: inline;
+    }
+}
+
+/* Nem o número cabe inteiro. A dica ainda mostra o trecho. */
+@container (width < 22px) {
+    :not([data-loose]) > .tempo-short {
+        display: none;
+    }
+}

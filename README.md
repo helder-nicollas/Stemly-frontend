@@ -35,7 +35,7 @@ npm run build
 ## Organização
 
 Como no backend, cada funcionalidade tem a sua pasta. Os nomes dos arquivos são em
-minúsculas, separados por hífen, como `use-auth.ts`.
+minúsculas, separados por hífen, como `use-session.ts`.
 
 ```text
 src/
@@ -43,14 +43,35 @@ src/
   layout.tsx           sidebar das telas de quem está logado, e os itens do menu
   components/          componentes compartilhados, cada um na sua pasta
   helpers/             funções simples, como as de formatação
-  shared/              acesso à API e cache do React Query
+  hooks/               hooks usados por mais de uma parte do app
+  shared/              acesso à API, sessão, schemas comuns e cache do React Query
   features/
     account/           minha conta
-    auth/              cadastro, login e logout
     library/           envio e lista de músicas
+    login/             entrada na conta
     player/            player com as faixas, a linha do tempo e o metrônomo
+    signup/            cadastro
     subscriptions/     assinaturas
 ```
+
+Na raiz de cada feature fica só a página chamada nas rotas, com o CSS dela. O resto se divide
+assim, e uma pasta só existe quando há algo para pôr nela:
+
+```text
+player/
+  player-page.tsx
+  player-page.css
+  components/          uma pasta por componente
+    timeline/
+      index.tsx        importado como './components/timeline'
+      timeline.css
+  hooks/
+  utils/               funções puras e schemas
+  services/            o que toca o áudio e guarda estado
+```
+
+Uma feature não importa de outra. O que serve a mais de uma vai para `src/components`,
+`src/hooks` ou `src/shared`.
 
 ## Metrônomo
 
@@ -66,7 +87,7 @@ fora do tempo atrapalha mais do que a falta dele.
 Limites conhecidos: um trecho com click de menos de 128 batidas fica mudo, e uma banda
 muito firme pode passar como se tivesse click.
 
-Os valores ficam em `src/features/player/tempo.ts`.
+Os valores ficam em `src/features/player/utils/tempo.ts`.
 
 ## Linha do tempo
 
@@ -75,7 +96,7 @@ Fica acima das faixas e usa os mesmos trechos do metrônomo.
 - **Cabeçalho:** o BPM de cada trecho. Clicar leva ao começo dele.
 - **BPM indefinido:** listras no lugar da régua, porque ali os compassos não são confiáveis.
 - **Régua e linhas:** seguem os compassos, e não os segundos. A quantidade depende da largura
-  da tela: a distância mínima entre elas fica em `src/features/player/bars.ts`.
+  da tela: a distância mínima entre elas fica em `src/features/player/utils/bars.ts`.
 - **Celular:** só o cabeçalho e a régua. As linhas passariam por cima dos controles.
 - **Música sem batidas:** a linha do tempo não aparece.
 
@@ -128,4 +149,4 @@ desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. 
 desligar um recurso, use o `Switch`. Para um botão que fica apertado, como o mudo e o solo, use o `Toggle`
 (variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para
 escolher uma opção de uma lista curta, use o `Select`. Para uma ação sem volta, use o `ConfirmDialog`, como em
-`features/library/delete-music-button.tsx`.
+`features/library/components/delete-music-button`.

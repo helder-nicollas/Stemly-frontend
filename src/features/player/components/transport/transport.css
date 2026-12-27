@@ -1,0 +1,99 @@
+/* O player fica no centro, com a posição embaixo do botão, e as ações à direita. */
+.transport {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    grid-template-areas:
+        ". play actions"
+        ". seek actions";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(
+            max-content,
+            1fr
+        );
+    align-items: center;
+    justify-items: center;
+    gap: 6px 24px;
+    padding: 18px clamp(16px, 5vw, 32px) 14px;
+    background: var(--bg);
+}
+
+.transport-controls {
+    display: flex;
+    grid-area: play;
+    align-items: center;
+    gap: 12px;
+}
+
+/* O número fica no meio da seta. */
+.skip-icon {
+    display: grid;
+    place-items: center;
+}
+
+.skip-icon > * {
+    grid-area: 1 / 1;
+}
+
+.skip-icon span {
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.transport-actions {
+    display: flex;
+    grid-area: actions;
+    justify-self: end;
+    gap: 8px;
+}
+
+.transport-seek {
+    display: grid;
+    grid-area: seek;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* O aviso flutua acima da barra, sem empurrar os botões. */
+.transport .message {
+    position: absolute;
+    right: clamp(16px, 5vw, 32px);
+    bottom: calc(100% + 12px);
+    margin: 0;
+    box-shadow: var(--shadow);
+}
+
+/* Com o mouse, a barra de posição pode ser mais baixa. */
+@media (pointer: fine) and (min-width: 761px) {
+    .transport-seek {
+        --control-size: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .transport {
+        grid-template-areas:
+            ". play actions"
+            "seek seek seek";
+        grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+        gap: 0 8px;
+        padding-block: 12px 4px;
+    }
+
+    .transport-controls {
+        gap: 0;
+    }
+
+    .transport-actions {
+        gap: 4px;
+    }
+
+    .transport-label {
+        display: none;
+    }
+}

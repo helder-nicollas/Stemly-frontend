@@ -4,8 +4,8 @@ import { Avatar } from './components/avatar/avatar'
 import { Button } from './components/button/button'
 import { Dropdown, DropdownItem, DropdownSeparator } from './components/dropdown/dropdown'
 import { Sidebar, type SidebarItem } from './components/sidebar/sidebar'
-import type { User } from './features/auth/schemas'
-import { useLogout } from './features/auth/use-auth'
+import type { User } from './shared/schemas'
+import { useLogout } from './hooks/use-session'
 import './layout.css'
 
 // Uma nova funcionalidade entra no menu com mais uma linha aqui.

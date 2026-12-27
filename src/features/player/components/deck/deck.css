@@ -1,0 +1,96 @@
+/* As faixas têm altura fixa, e a barra de tocar fica sempre embaixo. */
+.deck {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+/* Duas seções: o painel de controles, com largura fixa, e as ondas, com o resto. */
+.tracks {
+    --gutter: clamp(16px, 5vw, 32px);
+    --controls-width: 220px;
+    /* A borda do painel fica no meio deste espaço. */
+    --controls-gap: 40px;
+    --tempo-header-height: 24px;
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 20px var(--gutter);
+}
+
+/* O painel vai do cabeçalho até a barra de tocar, mesmo quando sobra espaço embaixo. */
+.tracks::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(
+        var(--gutter) + var(--controls-width) + var(--controls-gap) / 2
+    );
+    border-right: 1px solid var(--line);
+    content: "";
+    pointer-events: none;
+}
+
+.track-list {
+    display: grid;
+    gap: 6px;
+}
+
+/* Cobre a área das ondas até a barra de tocar. A linha anda dentro dela, com --progress. */
+.playhead {
+    position: absolute;
+    inset: 12px var(--gutter) 0
+        calc(var(--gutter) + var(--controls-width) + var(--controls-gap));
+    pointer-events: none;
+}
+
+/* Com a linha do tempo, a ponta fica na régua, sem cobrir os trechos. */
+.timeline + .playhead {
+    top: calc(24px + var(--tempo-header-height));
+}
+
+.playhead::before,
+.playhead::after {
+    position: absolute;
+    left: var(--progress, 0%);
+    background: var(--text);
+    /* O contorno escuro destaca a linha clara sobre as faixas. */
+    box-shadow: 0 0 0 1px var(--bg);
+    content: "";
+    translate: -50%;
+}
+
+.playhead::before {
+    width: 2px;
+    height: 100%;
+}
+
+.playhead::after {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px 3px 6px 6px;
+}
+
+/* Com o mouse, os controles da faixa podem ser ainda menores. */
+@media (pointer: fine) and (min-width: 761px) {
+    .tracks {
+        --control-size: 28px;
+    }
+}
+
+@media (max-width: 760px) {
+    /* No toque, o trecho precisa ser mais alto. */
+    .tracks {
+        --tempo-header-height: 36px;
+    }
+
+    /* Aqui os controles ficam entre as ondas, e a linha passaria por cima deles. */
+    .playhead {
+        display: none;
+    }
+
+    /* Uma coluna só, então não há painel para separar. */
+    .tracks::before {
+        display: none;
+    }
+}

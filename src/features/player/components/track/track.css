@@ -1,0 +1,106 @@
+/* A cor fica só na onda. Os controles ficam sobre o fundo da página. */
+.track {
+    display: grid;
+    grid-template-columns: var(--controls-width) minmax(0, 1fr);
+    gap: var(--controls-gap);
+}
+
+.track-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    align-content: center;
+    gap: 0 6px;
+}
+
+.track h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.track-volume {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 12px;
+}
+
+.track-volume span {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+}
+
+.wave {
+    position: relative;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--color);
+    transition: background 0.15s;
+    cursor: pointer;
+}
+
+.wave svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--on-color);
+    opacity: 0.52;
+}
+
+.wave-played {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
+}
+
+.wave-played svg {
+    opacity: 1;
+}
+
+/* Faixa que não está tocando, por mudo ou pelo solo de outra. */
+.track[data-silent] .wave {
+    background: var(--track-silent);
+}
+
+/* A linha e o tempo sob o mouse, preenchidos em handleWaveMove. */
+@media (hover: hover) {
+    .wave[data-time]:hover::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0 auto 0 var(--pointer, 0%);
+        width: 2px;
+        background: var(--on-color);
+        content: "";
+        pointer-events: none;
+    }
+
+    .wave[data-time]:hover::after {
+        position: absolute;
+        z-index: 1;
+        top: 4px;
+        left: clamp(24px, var(--pointer, 0%), 100% - 24px);
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--on-color);
+        color: var(--text);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        content: attr(data-time);
+        pointer-events: none;
+        translate: -50%;
+    }
+}
+
+@media (max-width: 760px) {
+    .track {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        margin-bottom: 8px;
+    }
+}

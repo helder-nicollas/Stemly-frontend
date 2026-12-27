@@ -1,0 +1,71 @@
+.upload {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 24px 38px;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--vocals) 25%,
+    var(--drums) 25% 50%,
+    var(--bass) 50% 75%,
+    var(--other) 75%
+  );
+  content: '';
+  transition: height 0.2s;
+}
+
+.upload > svg {
+  transition: translate 0.2s;
+}
+
+.upload:hover > svg,
+.upload[data-dragging] > svg {
+  translate: 0 -4px;
+}
+
+.upload:has(input:disabled) {
+  cursor: progress;
+}
+
+.upload:hover::after,
+.upload[data-dragging]::after {
+  height: 14px;
+}
+
+.upload:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.upload input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload strong {
+  font-size: 17px;
+}
+
+.upload span {
+  color: var(--text-muted);
+}
+
+.upload progress {
+  width: min(360px, 100%);
+  height: 10px;
+  accent-color: var(--other);
+}

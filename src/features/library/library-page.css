@@ -1,0 +1,39 @@
+.empty {
+  max-width: 46ch;
+  margin-top: 32px;
+  font-size: 16px;
+}
+
+/* A lista rola sozinha, e o envio, a busca e a ordem ficam sempre à vista. Em uma tela
+   baixa, como a do celular deitado, sobraria pouco espaço, então rola a página inteira. */
+@media (min-height: 620px) {
+  .layout-content > .library {
+    /* No celular, o menu fica no topo e ocupa mais 56px. */
+    --menu-height: 0px;
+    flex: none;
+    height: calc(100dvh - var(--header-height) - var(--menu-height));
+    padding-bottom: 0;
+  }
+
+  .library > :not(.musics) {
+    flex: none;
+  }
+
+  .library .musics {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 24px;
+    overflow-y: auto;
+  }
+
+  /* Por fora do item, o contorno do foco seria cortado pela borda da lista. */
+  .library .musics :focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+@media (min-height: 620px) and (max-width: 760px) {
+  .layout-content > .library {
+    --menu-height: 56px;
+  }
+}

@@ -1,0 +1,21 @@
+.timeline,
+.timeline-head {
+    display: grid;
+    gap: 4px;
+}
+
+/* Alinha a régua às ondas, que começam depois do painel de controles. */
+.timeline-head {
+    margin-left: calc(var(--controls-width) + var(--controls-gap));
+}
+
+.timeline-body {
+    position: relative;
+}
+
+/* Aqui os controles ficam entre as ondas, e as linhas passariam por cima deles. */
+@media (max-width: 760px) {
+    .timeline-head {
+        margin-left: 0;
+    }
+}

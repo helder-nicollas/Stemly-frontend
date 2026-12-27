@@ -1,0 +1,46 @@
+/* A escala horizontal é em segundos, e o traço continua com a mesma espessura. */
+.bar-grid path {
+    vector-effect: non-scaling-stroke;
+}
+
+/* Fica por cima das ondas, sem atrapalhar o clique nelas. */
+.bar-grid {
+    position: absolute;
+    inset: 0 0 0 calc(var(--controls-width) + var(--controls-gap));
+    pointer-events: none;
+}
+
+.bar-grid > * {
+    position: absolute;
+    top: 0;
+    height: 100%;
+}
+
+.bar-grid div {
+    background: repeating-linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--on-color) 25%, transparent) 0 4px,
+        transparent 4px 9px
+    );
+}
+
+.bar-grid svg {
+    left: 0;
+    width: 100%;
+}
+
+.bar-grid-lines {
+    stroke: color-mix(in srgb, var(--on-color) 33%, transparent);
+}
+
+.bar-grid-changes {
+    stroke: var(--on-color);
+    stroke-width: 2px;
+}
+
+/* Aqui os controles ficam entre as ondas, e as linhas passariam por cima deles. */
+@media (max-width: 760px) {
+    .bar-grid {
+        display: none;
+    }
+}
