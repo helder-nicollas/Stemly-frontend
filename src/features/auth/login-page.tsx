@@ -30,6 +30,7 @@ export function LoginPage() {
           label="E-mail"
           type="email"
           autoComplete="email"
+          placeholder="Ex. joao@email.com"
           error={errors.email?.message}
           {...register('email')}
         />

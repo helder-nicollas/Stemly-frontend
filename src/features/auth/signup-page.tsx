@@ -29,6 +29,7 @@ export function SignupPage() {
         <Input
           label="Nome"
           autoComplete="name"
+          placeholder="Ex. João da Silva"
           error={errors.name?.message}
           {...register('name')}
         />
@@ -36,6 +37,7 @@ export function SignupPage() {
           label="E-mail"
           type="email"
           autoComplete="email"
+          placeholder="Ex. joao@email.com"
           error={errors.email?.message}
           {...register('email')}
         />
