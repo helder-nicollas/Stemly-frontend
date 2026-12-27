@@ -82,11 +82,63 @@
 }
 
 .metronome small,
-.metronome-empty {
+.metronome-note {
     margin: 0;
     color: var(--text-muted);
     font-size: 13px;
     font-weight: 400;
+}
+
+.metronome-signature {
+    display: grid;
+    gap: 8px;
+    margin: 4px 0 12px;
+}
+
+/* O rótulo fica à esquerda, para a caixa não crescer demais. */
+.metronome-signature .select {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+}
+
+.metronome-sections {
+    display: grid;
+    max-height: 168px;
+    margin: 0 -8px;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.metronome-sections button {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 36px;
+    align-items: center;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.metronome-sections button:hover,
+.metronome-sections button[aria-current] {
+    color: var(--text);
+}
+
+.metronome-sections button:hover {
+    background: var(--line);
+}
+
+.metronome-sections button[aria-current] {
+    font-weight: 600;
 }
 
 .metronome-icon {

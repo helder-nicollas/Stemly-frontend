@@ -1,24 +1,46 @@
 import { Metronome as MetronomeIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '../../components/button/button'
+import { Message } from '../../components/message/message'
 import { Popover } from '../../components/popover/popover'
+import { Select } from '../../components/select/select'
 import { Slider } from '../../components/slider/slider'
 import { Switch } from '../../components/switch/switch'
+import { formatDuration } from '../../helpers/format'
 import type { StemPlayer } from './stem-player'
-import type { Rhythm } from './use-music'
+import { findSection, type TempoSection } from './tempo'
+import {
+  type Music,
+  TIME_SIGNATURES,
+  type TimeSignature,
+  useChangeTimeSignature,
+} from './use-music'
 
-type Props = { player: StemPlayer; rhythm: Rhythm }
+const SIGNATURE_OPTIONS = Object.fromEntries(
+  TIME_SIGNATURES.map((signature) => [signature, signature]),
+) as Record<TimeSignature, string>
+
+type Props = {
+  player: StemPlayer
+  music: Music
+  /** Os trechos de andamento fixo. Fora deles, o BPM é indefinido e não há clique. */
+  sections: TempoSection[]
+}
 
 /** Botão da barra de tocar. O estado fica aqui, para não se perder quando a caixa fecha. */
-export function Metronome({ player, rhythm }: Props) {
+export function Metronome({ player, music, sections }: Props) {
   const [isOn, setIsOn] = useState(false)
   const [volume, setVolume] = useState(0.5)
 
   useEffect(() => player.setMetronomeVolume(isOn ? volume : 0), [player, isOn, volume])
 
-  const bpm = rhythm.beats?.length ? `${beatsPerMinute(rhythm.beats)} BPM` : undefined
+  const current = useCurrentSection(player, sections)
+  const tempo = current ? `${current.bpm} BPM` : 'BPM indefinido'
+  const summary = [music.time_signature, tempo].filter(Boolean).join(' · ')
   const percent = `${Math.round(volume * 100)}%`
-  const name = ['Metrônomo', bpm, isOn && 'ligado'].filter(Boolean).join(', ')
+  const name = ['Metrônomo', music.beats?.length && summary, isOn && 'ligado']
+    .filter(Boolean)
+    .join(', ')
 
   return (
     <Popover
@@ -28,16 +50,16 @@ export function Metronome({ player, rhythm }: Props) {
           <span className="metronome-icon" data-on={isOn || undefined}>
             <MetronomeIcon size={20} aria-hidden="true" />
           </span>
-          {bpm && <span className="transport-label">{bpm}</span>}
+          {music.beats?.length ? <span className="transport-label">{summary}</span> : null}
         </Button>
       }
     >
-      {bpm ? (
+      {sections.length ? (
         <div className="metronome">
           <Switch
             label={
               <>
-                Metrônomo <small>{bpm}</small>
+                Metrônomo <small>{tempo}</small>
               </>
             }
             checked={isOn}
@@ -54,21 +76,72 @@ export function Metronome({ player, rhythm }: Props) {
             />
             <span aria-hidden="true">{percent}</span>
           </div>
+          {music.time_signature && (
+            <TimeSignatureSelect musicId={music.id} value={music.time_signature} />
+          )}
+          <p className="metronome-note">O clique toca nestes trechos:</p>
+          <ul className="metronome-sections">
+            {sections.map((section) => (
+              <li key={section.start}>
+                <button
+                  type="button"
+                  aria-current={section === current || undefined}
+                  onClick={() => player.seek(section.start)}
+                >
+                  <span>
+                    {formatDuration(section.start)} a {formatDuration(section.end)}
+                  </span>
+                  <span>{section.bpm} BPM</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       ) : (
-        <p className="metronome-empty">
-          {rhythm.beats
-            ? 'Sem metrônomo: não encontramos uma batida nesta música.'
-            : 'Sem metrônomo: as batidas desta música não foram analisadas.'}
-        </p>
+        <p className="metronome-note">{explainSilence(music.beats)}</p>
       )}
     </Popover>
   )
 }
 
-/** O intervalo do meio, para um trecho mais lento ou mais rápido não pesar. */
-function beatsPerMinute(beats: number[]): number {
-  const gaps = beats.slice(1).map((beat, i) => beat - beats[i])
-  const median = gaps.toSorted((a, b) => a - b)[Math.floor(gaps.length / 2)]
-  return Math.round(60 / median)
+/** A fórmula vem sugerida pela análise. Corrigir muda onde cai o clique forte. */
+function TimeSignatureSelect({ musicId, value }: { musicId: string; value: TimeSignature }) {
+  const change = useChangeTimeSignature(musicId)
+  return (
+    <div className="metronome-signature">
+      <Select
+        label="Fórmula de compasso"
+        options={SIGNATURE_OPTIONS}
+        value={change.isPending ? change.variables : value}
+        onChange={(signature) => change.mutate(signature)}
+      />
+      {change.error && <Message>{change.error.message}</Message>}
+    </div>
+  )
+}
+
+/** Olha a posição a cada quadro, mas só renderiza de novo quando o trecho muda. */
+function useCurrentSection(
+  player: StemPlayer,
+  sections: TempoSection[],
+): TempoSection | undefined {
+  const [current, setCurrent] = useState<TempoSection>()
+
+  useEffect(() => {
+    let frame = 0
+    function update() {
+      setCurrent(findSection(sections, player.currentTime))
+      frame = requestAnimationFrame(update)
+    }
+    update()
+    return () => cancelAnimationFrame(frame)
+  }, [player, sections])
+
+  return current
+}
+
+function explainSilence(beats: number[] | null): string {
+  if (!beats) return 'Sem metrônomo: as batidas desta música não foram analisadas.'
+  if (!beats.length) return 'Sem metrônomo: não encontramos uma batida nesta música.'
+  return 'Sem metrônomo: o andamento desta música varia, e o clique sairia do tempo.'
 }

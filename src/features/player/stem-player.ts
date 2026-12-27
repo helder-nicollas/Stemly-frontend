@@ -4,6 +4,9 @@ import type { Rhythm } from './use-music'
 
 const SAMPLE_RATE = 44100
 const START_DELAY = 0.05
+// O MP3 começa com 1105 amostras de silêncio, que o navegador não remove. Sem pular esse
+// trecho, as faixas tocariam 25 ms depois dos cliques.
+const MP3_SILENCE = 1105 / SAMPLE_RATE
 const FADE = 0.015
 const PEAK_DELAY_MS = 150
 // A busca do pico pula amostras e erra até 5%. A folga cobre esse erro.
@@ -59,7 +62,7 @@ export class StemPlayer {
         gain.connect(this.master)
         this.buffers.set(type, buffer)
         this.gains.set(type, gain)
-        this.duration = Math.max(this.duration, buffer.duration)
+        this.duration = Math.max(this.duration, buffer.duration - MP3_SILENCE)
       }),
     )
   }
@@ -108,9 +111,10 @@ export class StemPlayer {
     }, PEAK_DELAY_MS)
   }
 
-  /** Prepara os cliques. Vale a partir do próximo play ou mudança de posição. */
+  /** Prepara os cliques. Se a música está tocando, recomeça do mesmo ponto com eles. */
   setRhythm(rhythm: Rhythm): void {
     this.clickTrack = createClickTrack(this.context, rhythm, this.duration)
+    if (this.isPlaying) this.seek(this.currentTime)
   }
 
   /** O clique toca sempre, junto com as faixas. Desligar é deixar o volume em 0. */
@@ -151,16 +155,16 @@ export class StemPlayer {
     if (this.isPlaying) return
     if (this.offset >= this.duration) this.offset = 0
     this.startedAt = this.context.currentTime + START_DELAY
-    const play = (buffer: AudioBuffer, output: GainNode) => {
+    const play = (buffer: AudioBuffer, output: GainNode, skip: number) => {
       const source = new AudioBufferSourceNode(this.context, { buffer })
       source.connect(output)
-      source.start(this.startedAt, this.offset)
+      source.start(this.startedAt, this.offset + skip)
       return source
     }
     const sources = [...this.buffers].map(([type, buffer]) =>
-      play(buffer, this.gains.get(type)!),
+      play(buffer, this.gains.get(type)!, MP3_SILENCE),
     )
-    if (this.clickTrack) sources.push(play(this.clickTrack, this.metronome))
+    if (this.clickTrack) sources.push(play(this.clickTrack, this.metronome, 0))
     sources[0].onended = () => {
       // Este evento também dispara no stop(), que troca a lista antes.
       if (this.sources !== sources) return

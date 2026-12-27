@@ -5,7 +5,7 @@ import { PageHeader } from '../../components/page-header/page-header'
 import { sortStems } from './stems'
 import { Deck } from './deck'
 import './player.css'
-import { type Rhythm, type Separation, useMusic } from './use-music'
+import { type Music, type Separation, useMusic } from './use-music'
 import { useStemPlayer } from './use-stem-player'
 
 export function PlayerPage() {
@@ -23,7 +23,7 @@ export function PlayerPage() {
         {error && <PlayerNotice text={error.message} />}
         {music && !separation && <PlayerNotice text="Esta música ainda não foi separada." />}
         {music && separation && (
-          <SeparationPlayer key={separation.id} separation={separation} rhythm={music} />
+          <SeparationPlayer key={separation.id} separation={separation} music={music} />
         )}
       </main>
     </>
@@ -38,9 +38,9 @@ function PlayerNotice({ text }: { text: string }) {
   )
 }
 
-type SeparationPlayerProps = { separation: Separation; rhythm: Rhythm }
+type SeparationPlayerProps = { separation: Separation; music: Music }
 
-function SeparationPlayer({ separation, rhythm }: SeparationPlayerProps) {
+function SeparationPlayer({ separation, music }: SeparationPlayerProps) {
   const stems = useMemo(() => sortStems(separation.stems), [separation.stems])
   const { progress, loaded, error } = useStemPlayer(separation.id, stems)
 
@@ -53,5 +53,5 @@ function SeparationPlayer({ separation, rhythm }: SeparationPlayerProps) {
       </div>
     )
   }
-  return <Deck {...loaded} separationId={separation.id} stems={stems} rhythm={rhythm} />
+  return <Deck {...loaded} separationId={separation.id} stems={stems} music={music} />
 }

@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DownloadMixButton } from './download-mix-button'
 import { Metronome } from './metronome'
+import { findTempoSections, keepSteady } from './tempo'
 import { Track, type TrackState } from './track'
 import { Transport } from './transport'
-import { type Rhythm, stemUrl } from './use-music'
+import { type Music, stemUrl } from './use-music'
 import type { LoadedPlayer } from './use-stem-player'
 
-type Props = LoadedPlayer & { separationId: string; stems: string[]; rhythm: Rhythm }
+type Props = LoadedPlayer & { separationId: string; stems: string[]; music: Music }
 
 const INITIAL: TrackState = { volume: 1, isMuted: false, isSolo: false }
 
-export function Deck({ player, peaks, separationId, stems, rhythm }: Props) {
+export function Deck({ player, peaks, separationId, stems, music }: Props) {
   const deckRef = useRef<HTMLDivElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [tracks, setTracks] = useState<Record<string, TrackState>>(() =>
@@ -35,7 +36,15 @@ export function Deck({ player, peaks, separationId, stems, rhythm }: Props) {
 
   useEffect(() => player.setVolumes(volumes), [player, volumes])
 
-  useEffect(() => player.setRhythm(rhythm), [player, rhythm])
+  const { beats, downbeats } = music
+  const sections = useMemo(() => findTempoSections(beats ?? []), [beats])
+
+  useEffect(() => {
+    player.setRhythm({
+      beats: keepSteady(beats ?? [], sections),
+      downbeats: keepSteady(downbeats ?? [], sections),
+    })
+  }, [player, beats, downbeats, sections])
 
   const toggle = useCallback(async () => {
     if (player.isPlaying) player.pause()
@@ -92,7 +101,7 @@ export function Deck({ player, peaks, separationId, stems, rhythm }: Props) {
 
         <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef}>
           <div className="transport-actions">
-            <Metronome player={player} rhythm={rhythm} />
+            <Metronome player={player} music={music} sections={sections} />
             <DownloadMixButton separationId={separationId} volumes={volumes} />
           </div>
         </Transport>
