@@ -1,6 +1,6 @@
 import { Trash2 } from 'lucide-react'
-import { Button } from '../../../../components/button/button'
-import { ConfirmDialog } from '../../../../components/confirm-dialog/confirm-dialog'
+import { Button } from '@/components/button'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 import { useDeleteMusic } from '../../hooks/use-musics'
 import type { MusicSummary } from '../../utils/schemas'
 

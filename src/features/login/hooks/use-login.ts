@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { USER_KEY } from '../../../shared/query-client'
-import { startSession } from '../../../shared/session'
+import { USER_KEY } from '@/shared/query-client'
+import { startSession } from '@/shared/session'
 
 export function useLogin() {
   const client = useQueryClient()

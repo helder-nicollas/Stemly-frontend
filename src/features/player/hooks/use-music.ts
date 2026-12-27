@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api } from '../../../shared/api'
+import { api } from '@/shared/api'
 import { changedSchema, type Music, musicSchema, type TimeSignature } from '../utils/schemas'
 
 const musicKey = (musicId: string) => ['musics', musicId]

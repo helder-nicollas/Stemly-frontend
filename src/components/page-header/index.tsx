@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Button } from '../button/button'
+import { Button } from '@/components/button'
 import './page-header.css'
 
 type Props = {

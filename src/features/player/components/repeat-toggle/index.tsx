@@ -1,7 +1,7 @@
 import { Repeat } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Toggle } from '../../../../components/toggle/toggle'
-import { Tooltip } from '../../../../components/tooltip/tooltip'
+import { Toggle } from '@/components/toggle'
+import { Tooltip } from '@/components/tooltip'
 import type { StemPlayer } from '../../services/stem-player'
 
 const LABEL = 'Repetir a música'

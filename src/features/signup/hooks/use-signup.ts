@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { postJson } from '../../../shared/api'
-import { USER_KEY } from '../../../shared/query-client'
-import { userSchema } from '../../../shared/schemas'
-import { startSession } from '../../../shared/session'
+import { postJson } from '@/shared/api'
+import { USER_KEY } from '@/shared/query-client'
+import { userSchema } from '@/shared/schemas'
+import { startSession } from '@/shared/session'
 import type { SignupData } from '../utils/schemas'
 
 export function useSignup() {

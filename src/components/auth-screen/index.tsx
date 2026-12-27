@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Logo } from '../logo/logo'
+import { Logo } from '@/components/logo'
 import './auth-screen.css'
 
 const LANES = [

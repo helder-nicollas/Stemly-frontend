@@ -1,5 +1,5 @@
-import { Message } from '../../components/message/message'
-import { PageHeader } from '../../components/page-header/page-header'
+import { Message } from '@/components/message'
+import { PageHeader } from '@/components/page-header'
 import { MusicList } from './components/music-list'
 import { UploadArea } from './components/upload-area'
 import { useMusics } from './hooks/use-musics'

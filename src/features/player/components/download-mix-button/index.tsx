@@ -1,8 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
 import { Download } from 'lucide-react'
-import { Button } from '../../../../components/button/button'
-import { Message } from '../../../../components/message/message'
-import { downloadFile } from '../../../../shared/api'
+import { Button } from '@/components/button'
+import { Message } from '@/components/message'
+import { downloadFile } from '@/shared/api'
 
 type Props = { separationId: string; volumes: Record<string, number> }
 

@@ -1,7 +1,7 @@
 import { AlertDialog } from 'radix-ui'
 import type { ReactElement, ReactNode } from 'react'
-import { Button } from '../button/button'
-import { Message } from '../message/message'
+import { Button } from '@/components/button'
+import { Message } from '@/components/message'
 import './confirm-dialog.css'
 
 type Props = {

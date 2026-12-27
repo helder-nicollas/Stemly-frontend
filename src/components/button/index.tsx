@@ -1,7 +1,7 @@
 import { LoaderCircle } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import type { ComponentProps, MouseEvent } from 'react'
-import { Tooltip } from '../tooltip/tooltip'
+import { Tooltip } from '@/components/tooltip'
 import './button.css'
 
 type Props = Omit<ComponentProps<'button'>, 'className' | 'disabled' | 'title'> & {

@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
-import { Logo } from '../logo/logo'
-import { Tooltip } from '../tooltip/tooltip'
+import { Logo } from '@/components/logo'
+import { Tooltip } from '@/components/tooltip'
 import './sidebar.css'
 
 export type SidebarItem = {

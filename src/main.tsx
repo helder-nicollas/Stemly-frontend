@@ -4,9 +4,9 @@ import { Tooltip } from 'radix-ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import { queryClient } from '@/shared/query-client'
 import { App } from './app'
 import './index.css'
-import { queryClient } from './shared/query-client'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,5 +1,5 @@
-import { Tooltip } from '../../../../components/tooltip/tooltip'
-import { formatDuration } from '../../../../helpers/format'
+import { Tooltip } from '@/components/tooltip'
+import { formatDuration } from '@/helpers/format'
 import type { TempoStretch } from '../../utils/tempo'
 import './tempo-header.css'
 

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { emailSchema } from '../../../shared/schemas'
+import { emailSchema } from '@/shared/schemas'
 
 // As mesmas regras do backend, para avisar antes de enviar. O backend confere de novo.
 export const signupSchema = z.object({

@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes } from 'react-router'
-import { AccountPage } from './features/account/account-page'
-import { LoginPage } from './features/login/login-page'
-import { SignupPage } from './features/signup/signup-page'
-import { useUser } from './hooks/use-session'
-import { LibraryPage } from './features/library/library-page'
-import { PlayerPage } from './features/player/player-page'
-import { SubscriptionsPage } from './features/subscriptions/subscriptions-page'
+import { Message } from '@/components/message'
+import { AccountPage } from '@/features/account/account-page'
+import { LibraryPage } from '@/features/library/library-page'
+import { LoginPage } from '@/features/login/login-page'
+import { PlayerPage } from '@/features/player/player-page'
+import { SignupPage } from '@/features/signup/signup-page'
+import { SubscriptionsPage } from '@/features/subscriptions/subscriptions-page'
+import { useUser } from '@/hooks/use-session'
 import { Layout } from './layout'
-import { Message } from './components/message/message'
 
 export function App() {
   const { data: user, error, isPending } = useUser()

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { separationStatus } from '../../../shared/schemas'
+import { separationStatus } from '@/shared/schemas'
 
 export const MAX_SIZE_MB = 100
 

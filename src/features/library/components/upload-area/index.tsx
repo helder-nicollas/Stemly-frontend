@@ -1,6 +1,6 @@
 import { Upload } from 'lucide-react'
 import { type ChangeEvent, type DragEvent, useState } from 'react'
-import { Message } from '../../../../components/message/message'
+import { Message } from '@/components/message'
 import { useUploadMusic } from '../../hooks/use-musics'
 import { audioFileSchema, MAX_SIZE_MB } from '../../utils/schemas'
 import './upload-area.css'

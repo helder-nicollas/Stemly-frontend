@@ -1,11 +1,11 @@
 import { ChevronsUpDown, CreditCard, ListMusic, LogOut, User as UserIcon } from 'lucide-react'
 import { Link, Outlet } from 'react-router'
-import { Avatar } from './components/avatar/avatar'
-import { Button } from './components/button/button'
-import { Dropdown, DropdownItem, DropdownSeparator } from './components/dropdown/dropdown'
-import { Sidebar, type SidebarItem } from './components/sidebar/sidebar'
-import type { User } from './shared/schemas'
-import { useLogout } from './hooks/use-session'
+import { Avatar } from '@/components/avatar'
+import { Button } from '@/components/button'
+import { Dropdown, DropdownItem, DropdownSeparator } from '@/components/dropdown'
+import { Sidebar, type SidebarItem } from '@/components/sidebar'
+import { useLogout } from '@/hooks/use-session'
+import type { User } from '@/shared/schemas'
 import './layout.css'
 
 // Uma nova funcionalidade entra no menu com mais uma linha aqui.

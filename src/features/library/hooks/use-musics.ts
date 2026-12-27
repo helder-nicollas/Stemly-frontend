@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { z } from 'zod'
-import { api, uploadFile } from '../../../shared/api'
+import { api, uploadFile } from '@/shared/api'
 import { type MusicSummary, musicListSchema, uploadedSchema } from '../utils/schemas'
 
 const MUSICS_KEY = ['musics']

@@ -70,6 +70,9 @@ player/
   services/            o que toca o áudio e guarda estado
 ```
 
+Um import que sai da feature usa `@/`, que aponta para `src/`, como `@/components/button`.
+Dentro da feature, ele é relativo, como `../../utils/tempo`.
+
 Uma feature não importa de outra. O que serve a mais de uma vai para `src/components`,
 `src/hooks` ou `src/shared`.
 
@@ -103,8 +106,9 @@ Fica acima das faixas e usa os mesmos trechos do metrônomo.
 ## Design system
 
 Os componentes ficam em `src/components`, cada um em uma pasta com o seu CSS, como
-`button/button.tsx` e `button/button.css`. As cores ficam em variáveis
-no `src/index.css`.
+`button/index.tsx` e `button/button.css`. O import é sempre pela pasta, como
+`@/components/button`, e não há um `index.ts` único que exporte todos. As cores ficam em
+variáveis no `src/index.css`.
 
 O visual é escuro. Cada variável tem o nome da função dela, e não da cor, e um componente nunca
 usa um valor fixo:

@@ -1,8 +1,8 @@
 import { Pause, Play, RotateCcw, RotateCw } from 'lucide-react'
 import { type ReactNode, type RefObject, useEffect, useState } from 'react'
-import { Button } from '../../../../components/button/button'
-import { Slider } from '../../../../components/slider/slider'
-import { formatDuration } from '../../../../helpers/format'
+import { Button } from '@/components/button'
+import { Slider } from '@/components/slider'
+import { formatDuration } from '@/helpers/format'
 import type { StemPlayer } from '../../services/stem-player'
 import './transport.css'
 

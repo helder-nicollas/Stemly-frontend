@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
+  // O atalho @/ vem do tsconfig.app.json, para ficar declarado em um lugar só.
+  resolve: { tsconfigPaths: true },
   server: {
     proxy: {
       // O navegador só conversa com o Vite, que repassa /api para o FastAPI. Como
