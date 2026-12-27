@@ -4,6 +4,7 @@ import { Tooltip } from 'radix-ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import { Toaster } from '@/components/toaster'
 import { getPreferences, subscribePreferences } from '@/shared/preferences'
 import { queryClient } from '@/shared/query-client'
 import { applyTheme } from '@/shared/theme'
@@ -20,6 +21,7 @@ createRoot(document.getElementById('root')!).render(
         <Tooltip.Provider delayDuration={400}>
           <App />
         </Tooltip.Provider>
+        <Toaster />
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

@@ -1,10 +1,12 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import { ApiError } from './api'
 
 export const USER_KEY = ['user']
 
-/** Volta para a tela de login e apaga os dados em memória, para a próxima pessoa não ver nada. */
+/** Volta para o login e apaga os dados e os avisos, para a próxima pessoa não ver nada. */
 export function forgetUser() {
+  toast.dismiss()
   queryClient.setQueryData(USER_KEY, null)
   queryClient.removeQueries({ predicate: ({ queryKey }) => queryKey[0] !== USER_KEY[0] })
 }

@@ -24,7 +24,7 @@ export function DeleteMusicButton({ music }: { music: MusicSummary }) {
       confirmLabel={deleteMusic.isPending ? 'Apagando…' : 'Apagar'}
       isPending={deleteMusic.isPending}
       error={deleteMusic.error?.message}
-      onConfirm={() => deleteMusic.mutate(music.id)}
+      onConfirm={() => deleteMusic.mutate(music)}
       onOpenChange={() => deleteMusic.reset()}
     >
       “{music.title}” e as faixas separadas serão apagadas. Não dá para desfazer.

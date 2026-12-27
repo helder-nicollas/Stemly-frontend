@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import { api, uploadFile } from '@/shared/api'
 import { type MusicSummary, musicListSchema, uploadedSchema } from '../utils/schemas'
@@ -22,15 +23,16 @@ export function useMusics() {
 export function useDeleteMusic() {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (musicId: string) =>
-      api(`/musics/${encodeURIComponent(musicId)}`, z.void(), { method: 'DELETE' }),
-    onSuccess: async (_, musicId) => {
+    mutationFn: ({ id }: MusicSummary) =>
+      api(`/musics/${encodeURIComponent(id)}`, z.void(), { method: 'DELETE' }),
+    onSuccess: async (_, music) => {
       // Uma consulta que já estava a caminho traria a música apagada de volta.
       await client.cancelQueries({ queryKey: MUSICS_KEY })
       client.setQueryData<MusicSummary[]>(MUSICS_KEY, (musics) =>
-        musics?.filter(({ id }) => id !== musicId),
+        musics?.filter(({ id }) => id !== music.id),
       )
-      client.removeQueries({ queryKey: [...MUSICS_KEY, musicId] })
+      client.removeQueries({ queryKey: [...MUSICS_KEY, music.id] })
+      toast.success('Música apagada', { description: music.title })
     },
     // A recusa indica que a lista na tela está desatualizada.
     onError: () => client.invalidateQueries({ queryKey: MUSICS_KEY }),

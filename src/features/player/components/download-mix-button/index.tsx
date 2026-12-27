@@ -1,8 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
 import { Download } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/button'
-import { Message } from '@/components/message'
 import { downloadFile } from '@/shared/api'
+
+const ERROR_TOAST = 'export-error'
 
 type Props = { separationId: string; volumes: Record<string, number> }
 
@@ -14,6 +16,17 @@ export function DownloadMixButton({ separationId, volumes }: Props) {
       )
       return downloadFile(`/separations/${separationId}/mix?${query}`)
     },
+    // Um erro da tentativa anterior não pode ficar ao lado do novo aviso.
+    onMutate: () => toast.dismiss(ERROR_TOAST),
+    onSuccess: () => toast.success('Mix pronto', { description: 'O download começou.' }),
+    onError: (error) =>
+      toast.error('Não foi possível exportar', {
+        id: ERROR_TOAST,
+        description: error.message,
+        // Fica até a pessoa fechar, para dar tempo de tentar de novo.
+        duration: Infinity,
+        action: { label: 'Tentar de novo', onClick: () => download.mutate() },
+      }),
   })
   const isSilent = Object.values(volumes).every((volume) => volume === 0)
   const label = download.isPending ? 'Preparando…' : 'Exportar'
@@ -31,7 +44,6 @@ export function DownloadMixButton({ separationId, volumes }: Props) {
         <Download size={20} aria-hidden="true" />
         <span className="transport-label">{label}</span>
       </Button>
-      {download.error && <Message>{download.error.message}</Message>}
     </>
   )
 }

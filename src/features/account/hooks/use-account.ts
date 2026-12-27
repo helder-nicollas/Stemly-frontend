@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import { z } from 'zod'
 import { api, postJson, sendJson } from '@/shared/api'
 import { USER_KEY, forgetUser } from '@/shared/query-client'
@@ -29,6 +30,9 @@ export function useUsage() {
 export function useDeleteAccount() {
   return useMutation({
     mutationFn: (data: DeleteAccountData) => postJson('/account/delete', z.void(), data),
-    onSuccess: forgetUser,
+    onSuccess: () => {
+      forgetUser()
+      toast.success('Conta apagada', { description: 'Suas músicas e as faixas saíram junto.' })
+    },
   })
 }

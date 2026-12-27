@@ -29,6 +29,7 @@ npm run build
 - **React Hook Form** controla os formulários.
 - **Zod** define as regras dos formulários e confere o formato das respostas da API.
 - **React Router** cuida dos endereços das telas.
+- **Sonner** mostra os toasts.
 - **Radix UI** dá o comportamento de `Button`, `Toggle`, `Switch`, `Slider`, `Tooltip`, `Dropdown`, `Popover` e
   `ConfirmDialog`: teclado, foco e posição. O visual é nosso.
 
@@ -171,6 +172,15 @@ preenchido ou uma sugestão de senha.
 
 Para abrir uma caixa com controles, como a do metrônomo, use o `Popover`. O `Dropdown` é só para
 listas de ações.
+
+Para avisar que algo terminou, use o `toast` do Sonner, como em `toast.success('Nome salvo')`. O
+visual fica no `Toaster`, que já está no `main.tsx`. Um toast some, então ele só serve para o que
+a pessoa pode perder sem problema:
+
+- **Use toast:** uma ação que deu certo, ou uma falha que dá para repetir ali mesmo, com
+  `duration: Infinity` e um botão "Tentar de novo".
+- **Deixe na tela, com `Message` ou no campo:** erro de formulário, de envio, de uma janela de
+  confirmação ou de uma página que não carregou.
 
 A `Sidebar` e o `PageHeader` formam a moldura das telas de quem está logado. Cada tela começa
 com o seu `PageHeader`, e um item novo do menu entra na lista `FEATURES` do `layout.tsx`.
