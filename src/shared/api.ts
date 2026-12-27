@@ -58,8 +58,17 @@ async function request(path: string, init?: RequestInit): Promise<Response> {
 }
 
 export function postJson<T>(path: string, schema: z.ZodType<T>, body?: unknown) {
+  return sendJson('POST', path, schema, body)
+}
+
+export function sendJson<T>(
+  method: 'POST' | 'PATCH',
+  path: string,
+  schema: z.ZodType<T>,
+  body?: unknown,
+) {
   return api(path, schema, {
-    method: 'POST',
+    method,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })

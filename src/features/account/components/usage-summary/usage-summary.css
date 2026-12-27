@@ -1,0 +1,18 @@
+.usage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 56px;
+  margin: 0;
+}
+
+.usage dt {
+  color: var(--text-muted);
+}
+
+.usage dd {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}

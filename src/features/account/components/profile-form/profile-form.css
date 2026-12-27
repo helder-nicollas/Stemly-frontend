@@ -1,0 +1,39 @@
+.profile-form {
+  display: grid;
+  gap: 20px;
+}
+
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.profile-form-actions span {
+  color: var(--text-muted);
+}
+
+.profile-email {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-email dt {
+  font-weight: 600;
+}
+
+.profile-email dd {
+  margin: 0;
+}
+
+.profile-email dd + dd {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .profile-form-actions .button {
+    width: 100%;
+  }
+}

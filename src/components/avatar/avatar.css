@@ -2,11 +2,28 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
   border-radius: 50%;
   background: var(--drums);
   color: var(--on-color);
-  font-size: 13px;
   font-weight: 750;
+}
+
+.avatar-small {
+  width: 32px;
+  height: 32px;
+  font-size: 13px;
+}
+
+.avatar-large {
+  width: 80px;
+  height: 80px;
+  font-size: 30px;
+}
+
+@media (max-width: 760px) {
+  .avatar-large {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+  }
 }

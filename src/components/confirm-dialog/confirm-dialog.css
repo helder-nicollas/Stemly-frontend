@@ -16,6 +16,7 @@
   margin: auto;
   padding: 24px;
   overflow-y: auto;
+  overflow-wrap: anywhere;
   border-radius: 16px;
   border: 1px solid var(--line);
   background: var(--raised);
@@ -29,9 +30,13 @@
   line-height: 1.25;
 }
 
-.confirm p {
+.confirm > p,
+.confirm .message {
   margin: 12px 0 0;
-  overflow-wrap: anywhere;
+}
+
+.confirm .input {
+  margin-top: 20px;
 }
 
 .confirm-actions {

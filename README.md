@@ -76,6 +76,21 @@ Dentro da feature, ele é relativo, como `../../utils/tempo`.
 Uma feature não importa de outra. O que serve a mais de uma vai para `src/components`,
 `src/hooks` ou `src/shared`.
 
+## Minha conta
+
+A tela está pronta, mas o backend ainda não tem estas rotas. Até lá, cada bloco mostra o erro
+que a API devolver.
+
+| Rota | Envia | Recebe |
+|---|---|---|
+| `GET /auth/me` | | o de hoje, mais `created_at` |
+| `PATCH /account` | `name` | o usuário atualizado, como em `/auth/me` |
+| `GET /account/usage` | | `musics_count`, `storage_bytes` |
+| `POST /account/delete` | `password` | 204, e apaga o cookie de login |
+
+- **Senha errada:** 422 com o campo em `errors`. Um 401 encerraria a sessão no app inteiro.
+- **Apagar com uma música sendo separada:** 409.
+
 ## Metrônomo
 
 O clique só toca onde o andamento é fixo, como em uma gravação com click. Um clique

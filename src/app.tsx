@@ -29,7 +29,7 @@ export function App() {
       <Route element={<Layout user={user} />}>
         <Route index element={<LibraryPage />} />
         <Route path="/musics/:musicId" element={<PlayerPage />} />
-        <Route path="/account" element={<AccountPage />} />
+        <Route path="/account" element={<AccountPage user={user} />} />
         <Route path="/subscriptions" element={<SubscriptionsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
