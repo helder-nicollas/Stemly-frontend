@@ -1,0 +1,49 @@
+/* Espera um instante antes de aparecer, para não piscar quando tudo carrega rápido. */
+.loading {
+  display: grid;
+  justify-items: center;
+  width: min(280px, 100% - 32px);
+  margin: auto;
+  padding: 24px 0;
+  animation: fade-in 0.2s 0.2s backwards;
+}
+
+.loading .logo svg {
+  width: 84px;
+  height: auto;
+}
+
+.loading progress {
+  width: 100%;
+  height: 6px;
+  margin: 28px 0 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: var(--raised);
+  appearance: none;
+}
+
+/* O Chrome e o Safari usam dois elementos, e o Firefox, um. Juntos na mesma regra, um
+   seletor desconhecido anularia o outro. */
+.loading progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.loading progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: var(--text);
+  transition: inline-size 0.2s;
+}
+
+.loading progress::-moz-progress-bar {
+  border-radius: 3px;
+  background: var(--text);
+}
+
+.loading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: center;
+}

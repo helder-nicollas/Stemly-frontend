@@ -139,6 +139,7 @@ usa um valor fixo:
 ```tsx
 <Button type="submit">Entrar</Button>
 <Button variant="quiet">Sair</Button>
+<Loading label="Preparando a música" progress={0.4} />
 <Input label="E-mail" type="email" placeholder="Ex. joao@email.com" error={errors.email?.message} {...register('email')} />
 
 <Dropdown trigger={<Button>Abrir</Button>}>

@@ -9,14 +9,18 @@ export type LoadedPlayer = {
   peaks: Record<string, number[]>
 }
 
-/** Baixa e prepara as faixas, e libera a memória quando a tela fecha. */
-export function useStemPlayer(separationId: string, stems: string[]) {
+/**
+ * Baixa e prepara as faixas, e libera a memória quando a tela fecha. Sem `separationId`,
+ * espera: a tela ainda está buscando a música.
+ */
+export function useStemPlayer(separationId: string | undefined, stems: string[]) {
   const [progress, setProgress] = useState(0)
   const [loaded, setLoaded] = useState<LoadedPlayer | null>(null)
   const [error, setError] = useState<Error | null>(null)
   const stemsKey = stems.join(',')
 
   useEffect(() => {
+    if (!separationId) return
     const player = new StemPlayer()
     const abort = new AbortController()
     const urls = Object.fromEntries(
@@ -31,6 +35,9 @@ export function useStemPlayer(separationId: string, stems: string[]) {
     return () => {
       abort.abort()
       player.dispose()
+      setProgress(0)
+      setLoaded(null)
+      setError(null)
     }
   }, [separationId, stemsKey])
 

@@ -6,3 +6,47 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
+/* Cada faixa vai de --short a --long. Os atrasos negativos já começam o ciclo em pontos
+   diferentes, para elas não andarem juntas. */
+.logo-playing rect {
+  animation: logo-track 1.6s ease-in-out infinite;
+}
+
+.logo-playing rect:nth-child(1) {
+  --short: 8px;
+  --long: 20px;
+}
+
+.logo-playing rect:nth-child(2) {
+  --short: 14px;
+  --long: 26px;
+  animation-delay: -0.6s;
+}
+
+.logo-playing rect:nth-child(3) {
+  --short: 6px;
+  --long: 18px;
+  animation-delay: -1s;
+}
+
+.logo-playing rect:nth-child(4) {
+  --short: 10px;
+  --long: 24px;
+  animation-delay: -0.25s;
+}
+
+@keyframes logo-track {
+  0%,
+  100% {
+    width: var(--long);
+  }
+
+  35% {
+    width: var(--short);
+  }
+
+  60% {
+    width: calc((var(--short) + var(--long)) / 2);
+  }
+}
