@@ -52,6 +52,22 @@ src/
     subscriptions/     assinaturas
 ```
 
+## Metrônomo
+
+O clique só toca onde o andamento é fixo, como em uma gravação com click. Um clique
+fora do tempo atrapalha mais do que a falta dele.
+
+- **Trecho fixo:** pelo menos 128 batidas seguidas, a até 30 ms de um click constante.
+  Nas 128 primeiras, até 10% podem fugir. O trecho acaba após 8 batidas seguidas fora.
+- **Trecho solto:** o metrônomo fica mudo, e a tela mostra "BPM indefinido".
+- **Mudança de andamento:** cada trecho fixo tem o próprio BPM.
+- **Clique forte:** marca o tempo 1 e segue a fórmula de compasso escolhida.
+
+Limites conhecidos: um trecho com click de menos de 128 batidas fica mudo, e uma banda
+muito firme pode passar como se tivesse click.
+
+Os valores ficam em `src/features/player/tempo.ts`.
+
 ## Design system
 
 Os componentes ficam em `src/components`, cada um em uma pasta com o seu CSS, como
@@ -72,7 +88,7 @@ usa um valor fixo:
 ```tsx
 <Button type="submit">Entrar</Button>
 <Button variant="quiet">Sair</Button>
-<Input label="E-mail" type="email" error={errors.email?.message} {...register('email')} />
+<Input label="E-mail" type="email" placeholder="Ex. joao@email.com" error={errors.email?.message} {...register('email')} />
 
 <Dropdown trigger={<Button>Abrir</Button>}>
   <DropdownItem asChild>
@@ -81,6 +97,11 @@ usa um valor fixo:
   <DropdownItem onSelect={sair}>Sair</DropdownItem>
 </Dropdown>
 ```
+
+Todo campo de texto tem um `placeholder` com um exemplo genérico, no formato "Ex. João da Silva",
+"Ex. joao@email.com" ou "Ex. Minha música", e nunca com o nome de algo real. Ele some ao digitar,
+então o `label` continua obrigatório. A senha é a exceção: um exemplo pareceria um campo já
+preenchido ou uma sugestão de senha.
 
 Para abrir uma caixa com controles, como a do metrônomo, use o `Popover`. O `Dropdown` é só para
 listas de ações.
@@ -94,5 +115,6 @@ O `Button` tem sete variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo)
 `icon`, `icon-danger` (vermelho só no hover e no foco) e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
 desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. Para ligar e
 desligar um recurso, use o `Switch`. Para um botão que fica apertado, como o mudo e o solo, use o `Toggle`
-(variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para uma ação sem volta, use o `ConfirmDialog`, como em
+(variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para
+escolher uma opção de uma lista curta, use o `Select`. Para uma ação sem volta, use o `ConfirmDialog`, como em
 `features/library/delete-music-button.tsx`.
