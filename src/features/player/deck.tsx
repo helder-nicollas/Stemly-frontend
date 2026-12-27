@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DownloadMixButton } from './download-mix-button'
 import { Metronome } from './metronome'
 import { findTempoSections, keepSteady } from './tempo'
+import { RepeatToggle } from './repeat-toggle'
 import { Track, type TrackState } from './track'
 import { Transport } from './transport'
 import { type Music, stemUrl } from './use-music'
@@ -101,6 +102,7 @@ export function Deck({ player, peaks, separationId, stems, music }: Props) {
 
         <Transport player={player} isPlaying={isPlaying} onToggle={toggle} deckRef={deckRef}>
           <div className="transport-actions">
+            <RepeatToggle player={player} />
             <Metronome player={player} music={music} sections={sections} />
             <DownloadMixButton separationId={separationId} volumes={volumes} />
           </div>

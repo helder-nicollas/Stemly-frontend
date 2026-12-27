@@ -33,6 +33,7 @@ export class StemPlayer {
   private sources: AudioBufferSourceNode[] = []
   private startedAt = 0
   private offset = 0
+  private isLooping = false
   private handleEnd = () => {}
 
   constructor() {
@@ -74,7 +75,9 @@ export class StemPlayer {
   get currentTime(): number {
     if (!this.isPlaying) return this.offset
     const elapsed = Math.max(0, this.context.currentTime - this.startedAt)
-    return Math.min(this.offset + elapsed, this.duration)
+    const time = this.offset + elapsed
+    // Repetindo, o relógio segue em frente e passa da duração a cada volta.
+    return this.isLooping ? time % this.duration : Math.min(time, this.duration)
   }
 
   async play(): Promise<void> {
@@ -94,9 +97,20 @@ export class StemPlayer {
     this.stop()
     this.offset = Math.min(Math.max(time, 0), this.duration)
     if (!wasPlaying) return
-    // No fim não há mais o que tocar. O start() recomeçaria a música do zero.
-    if (this.offset < this.duration) this.start()
+    // No fim não há mais o que tocar, a não ser repetindo: o start() recomeça do zero.
+    if (this.isLooping || this.offset < this.duration) this.start()
     else this.handleEnd()
+  }
+
+  /** Repete a música toda. Vale na hora, sem interromper o som. */
+  setLooping(isLooping: boolean): void {
+    if (this.isPlaying) {
+      // Recomeça a contagem daqui, para as voltas já dadas não entrarem na conta.
+      this.offset = this.currentTime
+      this.startedAt = Math.max(this.startedAt, this.context.currentTime)
+    }
+    this.isLooping = isLooping
+    for (const source of this.sources) source.loop = isLooping
   }
 
   setVolumes(volumes: Record<string, number>): void {
@@ -156,7 +170,14 @@ export class StemPlayer {
     if (this.offset >= this.duration) this.offset = 0
     this.startedAt = this.context.currentTime + START_DELAY
     const play = (buffer: AudioBuffer, output: GainNode, skip: number) => {
-      const source = new AudioBufferSourceNode(this.context, { buffer })
+      // O próprio navegador volta ao começo, no mesmo instante em todas as faixas e nos
+      // cliques. Reiniciar por aqui deixaria uma pausa a cada volta.
+      const source = new AudioBufferSourceNode(this.context, {
+        buffer,
+        loop: this.isLooping,
+        loopStart: skip,
+        loopEnd: skip + this.duration,
+      })
       source.connect(output)
       source.start(this.startedAt, this.offset + skip)
       return source

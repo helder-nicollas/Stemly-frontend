@@ -1,4 +1,6 @@
 .toggle {
+  display: inline-grid;
+  place-items: center;
   min-width: var(--control-size);
   min-height: var(--control-size);
   padding: 0 8px;
