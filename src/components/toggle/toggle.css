@@ -25,6 +25,7 @@
   --off-text: var(--text);
   --on: var(--text);
   --on-hover: var(--text-hover);
+  --on-pressed: var(--on-text);
 }
 
 .toggle-red {
@@ -51,7 +52,7 @@
 
 .toggle[aria-pressed='true'] {
   background: var(--on);
-  color: var(--on-color);
+  color: var(--on-pressed, var(--on-color));
 }
 
 @media (hover: hover) {

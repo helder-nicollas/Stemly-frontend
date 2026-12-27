@@ -4,9 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1a1721" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" data-scheme="light" media="not all" content="#f1eef6" />
+    <meta name="theme-color" data-scheme="dark" content="#1a1721" />
     <title>Stemly</title>
+    <script>
+      // Aplica o tema salvo antes de a tela aparecer, para ela não piscar em outra cor.
+      try {
+        const { theme } = JSON.parse(localStorage.getItem('stemly-preferences')) ?? {}
+        if (theme) document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

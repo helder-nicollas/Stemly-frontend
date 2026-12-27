@@ -6,7 +6,7 @@
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--raised);
+  background: var(--floating);
   box-shadow: var(--shadow);
   transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   animation: pop-in 0.12s;

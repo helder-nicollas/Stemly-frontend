@@ -97,15 +97,15 @@ a.music svg {
 }
 
 .music-status[data-status='processing'] {
-  --status: var(--drums);
+  --status: var(--warning);
 }
 
 .music-status[data-status='completed'] {
-  --status: var(--other);
+  --status: var(--success);
 }
 
 .music-status[data-status='failed'] {
-  --status: var(--vocals);
+  --status: var(--danger);
 }
 
 .music svg {

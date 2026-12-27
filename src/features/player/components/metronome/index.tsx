@@ -7,6 +7,7 @@ import { Select } from '@/components/select'
 import { Slider } from '@/components/slider'
 import { Switch } from '@/components/switch'
 import { formatDuration } from '@/helpers/format'
+import { getPreferences } from '@/shared/preferences'
 import { useChangeTimeSignature } from '../../hooks/use-music'
 import type { StemPlayer } from '../../services/stem-player'
 import { type Music, TIME_SIGNATURES, type TimeSignature } from '../../utils/schemas'
@@ -24,10 +25,13 @@ type Props = {
   sections: TempoSection[]
 }
 
-/** Botão da barra de tocar. O estado fica aqui, para não se perder quando a caixa fecha. */
+/**
+ * Botão da barra de tocar. O estado fica aqui, para não se perder quando a caixa fecha. O
+ * volume começa no das preferências, e mudar aqui vale só para esta música.
+ */
 export function Metronome({ player, music, sections }: Props) {
   const [isOn, setIsOn] = useState(false)
-  const [volume, setVolume] = useState(0.5)
+  const [volume, setVolume] = useState(() => getPreferences().clickVolume)
 
   useEffect(() => player.setMetronomeVolume(isOn ? volume : 0), [player, isOn, volume])
 

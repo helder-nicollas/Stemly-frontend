@@ -1,6 +1,6 @@
 import { ApiError } from '@/shared/api'
+import { type ClickStyle, createClickTrack } from '@/shared/click-track'
 import type { Rhythm } from '../utils/schemas'
-import { createClickTrack } from './click-track'
 
 const SAMPLE_RATE = 44100
 const START_DELAY = 0.05
@@ -126,8 +126,8 @@ export class StemPlayer {
   }
 
   /** Prepara os cliques. Se a música está tocando, recomeça do mesmo ponto com eles. */
-  setRhythm(rhythm: Rhythm): void {
-    this.clickTrack = createClickTrack(this.context, rhythm, this.duration)
+  setRhythm(rhythm: Rhythm, click: ClickStyle): void {
+    this.clickTrack = createClickTrack(this.context, rhythm, this.duration, click)
     if (this.isPlaying) this.seek(this.currentTime)
   }
 

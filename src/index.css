@@ -1,53 +1,69 @@
 :root {
+    /* Cada light-dark() abaixo tem a cor do tema claro e a do escuro. O color-scheme decide. */
     color-scheme: dark;
 
-    /* Superfícies: quanto mais perto de quem usa, mais clara. */
-    --bg: #100e14;
-    --surface: #1a1721;
-    --raised: #25212e;
-    --raised-hover: #332d3f;
-    /* Clareia de leve qualquer fundo. */
-    --tint: rgb(255 255 255 / 10%);
-    --shadow: 0 12px 32px rgb(0 0 0 / 50%);
-    --overlay: rgb(0 0 0 / 65%);
+    /* Superfícies. No escuro, quanto mais perto de quem usa, mais clara. */
+    --bg: light-dark(#fbfafd, #100e14);
+    --surface: light-dark(#f1eef6, #1a1721);
+    --raised: light-dark(#e6e1ed, #25212e);
+    --raised-hover: light-dark(#d8d1e2, #332d3f);
+    --floating: light-dark(#ffffff, #25212e);
+    /* Destaca de leve qualquer fundo. */
+    --tint: light-dark(rgb(35 25 55 / 8%), rgb(255 255 255 / 10%));
+    --shadow: 0 12px 32px light-dark(rgb(40 25 70 / 18%), rgb(0 0 0 / 50%));
+    --overlay: light-dark(rgb(25 18 38 / 45%), rgb(0 0 0 / 65%));
 
-    /* Texto. O claro não é branco puro, para não cansar a vista. */
-    --text: #ece8f1;
-    --text-hover: #ffffff;
-    --text-muted: #aaa1b8;
-    /* Texto e ícones sobre um fundo claro ou colorido. */
+    /* Texto. Não é branco nem preto puro, para não cansar a vista. */
+    --text: light-dark(#1f1a29, #ece8f1);
+    --text-hover: light-dark(#000000, #ffffff);
+    --text-muted: light-dark(#5f576d, #aaa1b8);
+    /* Texto e ícones sobre: a cor do texto, uma cor viva, e um fundo sempre escuro. */
+    --on-text: light-dark(#fbfafd, #0e0c12);
     --on-color: #0e0c12;
+    --on-dark: #ece8f1;
 
     /* Linhas: a comum só divide, e a forte marca um campo. */
-    --line: #40394f;
-    --line-strong: #7d738e;
-    --focus: #9ba6ff;
+    --line: light-dark(#d5cee0, #40394f);
+    --line-strong: light-dark(#857b96, #7d738e);
+    --focus: light-dark(#4a55d4, #9ba6ff);
 
     /* Erro e ações sem volta. */
-    --danger: #ff9b8d;
-    --danger-soft: #41211f;
+    --danger: light-dark(#b3261e, #ff9b8d);
+    --danger-soft: light-dark(#fbe0dc, #41211f);
     --danger-solid: #b5342a;
     --danger-solid-hover: #9e2b22;
 
+    /* Estado de uma tarefa ou de um controle. */
+    --success: light-dark(#086847, #58d3a8);
+    --warning: light-dark(#7d5600, #ffcb3d);
+
     /* Cores da marca, uma por instrumento. */
-    --vocals: #ff806b;
-    --drums: #ffcb3d;
-    --bass: #82aaff;
-    --other: #58d3a8;
+    --vocals: light-dark(#f4674f, #ff806b);
+    --drums: light-dark(#f5b400, #ffcb3d);
+    --bass: light-dark(#5c8bf2, #82aaff);
+    --other: light-dark(#2fb98b, #58d3a8);
 
     /* Fundo das faixas: mesmo brilho e mesma saturação, só o tom muda. */
     --track-vocals: oklch(0.8 0.075 25);
     --track-drums: oklch(0.8 0.075 88);
     --track-bass: oklch(0.8 0.075 268);
     --track-other: oklch(0.8 0.075 165);
-    --track-silent: #6f667e;
+    --track-silent: light-dark(#d6d2dc, #6f667e);
 
-    --toggle-red: #ff6a5b;
-    --toggle-yellow: #ffc233;
+    --toggle-red: light-dark(#f4594a, #ff6a5b);
+    --toggle-yellow: light-dark(#f5b400, #ffc233);
 
     /* Altura de botões, sliders e itens de menu. Uma área pode trocar o valor só para ela. */
     --control-size: 36px;
     --header-height: 80px;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="system"] {
+    color-scheme: light dark;
 }
 
 /* No toque, os alvos precisam ser maiores do que com o mouse. */
@@ -126,6 +142,19 @@ a {
 
 .page {
     padding: 24px max(clamp(16px, 5vw, 32px), (100% - 920px) / 2) 64px;
+}
+
+/* Para telas de texto e formulário, onde linhas longas cansam. */
+.page-narrow {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+.page-narrow > hr {
+    margin: 32px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
 }
 
 @media (prefers-reduced-motion: reduce) {

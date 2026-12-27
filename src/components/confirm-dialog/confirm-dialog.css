@@ -19,7 +19,7 @@
   overflow-wrap: anywhere;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: var(--raised);
+  background: var(--floating);
   box-shadow: var(--shadow);
   animation: pop-in 0.15s;
 }

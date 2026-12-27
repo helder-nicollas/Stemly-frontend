@@ -1,5 +1,5 @@
 import { type ReactNode, useId } from 'react'
-import './account-section.css'
+import './page-section.css'
 
 type Props = {
   title: string
@@ -7,10 +7,10 @@ type Props = {
   children: ReactNode
 }
 
-export function AccountSection({ title, subtitle, children }: Props) {
+export function PageSection({ title, subtitle, children }: Props) {
   const titleId = useId()
   return (
-    <section className="account-section" aria-labelledby={titleId}>
+    <section className="page-section" aria-labelledby={titleId}>
       <h2 id={titleId}>{title}</h2>
       <p>{subtitle}</p>
       {children}

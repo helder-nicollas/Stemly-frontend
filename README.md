@@ -50,6 +50,7 @@ src/
     library/           envio e lista de músicas
     login/             entrada na conta
     player/            player com as faixas, a linha do tempo e o metrônomo
+    preferences/       preferências do metrônomo e da aparência
     signup/            cadastro
     subscriptions/     assinaturas
 ```
@@ -91,6 +92,15 @@ que a API devolver.
 - **Senha errada:** 422 com o campo em `errors`. Um 401 encerraria a sessão no app inteiro.
 - **Apagar com uma música sendo separada:** 409.
 
+## Preferências
+
+Ficam no navegador, em `localStorage`, e não acompanham a pessoa em outro aparelho. O
+`src/shared/preferences.ts` guarda os valores e os padrões, e o hook `usePreferences` lê.
+
+- **Metrônomo:** o volume é o inicial de cada música. O som e o destaque valem para todas.
+- **Tema:** claro, escuro (padrão) ou o do sistema. Um script no `index.html` aplica o tema
+  salvo antes de a tela aparecer, para ela não piscar em outra cor.
+
 ## Metrônomo
 
 O clique só toca onde o andamento é fixo, como em uma gravação com click. Um clique
@@ -100,7 +110,9 @@ fora do tempo atrapalha mais do que a falta dele.
   Nas 128 primeiras, até 10% podem fugir. O trecho acaba após 8 batidas seguidas fora.
 - **Trecho solto:** o metrônomo fica mudo, e a tela mostra "BPM indefinido".
 - **Mudança de andamento:** cada trecho fixo tem o próprio BPM.
-- **Clique forte:** marca o tempo 1 e segue a fórmula de compasso escolhida.
+- **Clique forte:** marca o tempo 1 e segue a fórmula de compasso escolhida. Dá para desligar
+  nas preferências.
+- **Sons:** são gerados em `src/shared/click-track.ts`, sem arquivos de áudio.
 
 Limites conhecidos: um trecho com click de menos de 128 batidas fica mudo, e uma banda
 muito firme pode passar como se tivesse click.
@@ -125,15 +137,20 @@ Os componentes ficam em `src/components`, cada um em uma pasta com o seu CSS, co
 `@/components/button`, e não há um `index.ts` único que exporte todos. As cores ficam em
 variáveis no `src/index.css`.
 
-O visual é escuro. Cada variável tem o nome da função dela, e não da cor, e um componente nunca
-usa um valor fixo:
+Há um tema claro e um escuro. Cada cor é escrita uma vez, com os dois valores, como em
+`light-dark(claro, escuro)`. A variável tem o nome da função dela, e não da cor, e um componente
+nunca usa um valor fixo:
 
 | Variável | Uso |
 |---|---|
-| `--bg`, `--surface`, `--raised` | fundo da tela, moldura e caixas, menus e janelas |
-| `--text`, `--text-muted`, `--on-color` | texto, texto discreto e texto sobre uma cor |
+| `--bg`, `--surface`, `--raised` | fundo da tela, moldura e campos, botões |
+| `--floating` | menus, caixas e janelas que abrem por cima da tela |
+| `--text`, `--text-muted` | texto e texto discreto |
+| `--on-text`, `--on-color`, `--on-dark` | texto sobre a cor do texto, sobre uma cor viva e sobre um fundo sempre escuro |
 | `--line`, `--line-strong`, `--focus` | divisória, borda de campo e foco do teclado |
 | `--danger`, `--danger-soft`, `--danger-solid` | texto, fundo de aviso e botão |
+| `--success`, `--warning` | pronto ou ligado, e em andamento |
+| `--vocals`, `--drums`, `--bass`, `--other` | cor de cada instrumento. Não use para um estado |
 | `--track-*` | fundo de cada faixa no player |
 
 ```tsx
@@ -164,9 +181,11 @@ com o seu `PageHeader`, e um item novo do menu entra na lista `FEATURES` do `lay
 A altura dos controles vem de `--control-size`: 36px com o mouse e 44px no toque.
 
 O `Button` tem sete variantes: `primary` (padrão), `quiet`, `ghost` (sem fundo), `danger`,
-`icon`, `icon-danger` (vermelho só no hover e no foco) e `round`. Ele não aceita `disabled`: use `isLoading` durante uma espera e `disabledReason` para
-desativar explicando o motivo. Com `asChild`, um link ganha o visual do botão. Para ligar e
-desligar um recurso, use o `Switch`. Para um botão que fica apertado, como o mudo e o solo, use o `Toggle`
-(variantes `neutral`, `red` e `yellow`), e para escolher um valor, o `Slider`. Para
-escolher uma opção de uma lista curta, use o `Select`. Para uma ação sem volta, use o `ConfirmDialog`, como em
-`features/library/components/delete-music-button`.
+`icon`, `icon-danger` (vermelho só no hover e no foco) e `round`. Ele não aceita `disabled`: use
+`isLoading` durante uma espera e `disabledReason` para desativar explicando o motivo. Com
+`asChild`, um link ganha o visual do botão. Para ligar e desligar um recurso, use o `Switch`.
+Para um botão que fica apertado, como o mudo e o solo, use o `Toggle` (variantes `neutral`,
+`red` e `yellow`), e para escolher um valor, o `Slider`. Para escolher uma opção de uma lista
+curta, use o `Select`, ou o `Segmented` se couberem todas à vista. As telas de texto e
+formulário usam a `PageSection` dentro de `.page-narrow`, com `<hr />` entre elas. Para uma ação
+sem volta, use o `ConfirmDialog`, como em `features/library/components/delete-music-button`.

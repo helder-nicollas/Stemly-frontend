@@ -32,12 +32,12 @@
 
 /* Ligado, a bolinha muda de lado e de cor: o estado não depende só da cor. */
 .switch[data-state="checked"] {
-  border-color: var(--other);
-  background: var(--other);
+  border-color: var(--success);
+  background: var(--success);
 }
 
 .switch[data-state="checked"] .switch-thumb {
-  background: var(--on-color);
+  background: var(--on-text);
   transform: translateX(16px);
 }
 

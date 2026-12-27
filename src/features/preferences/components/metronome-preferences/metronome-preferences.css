@@ -1,0 +1,44 @@
+.metronome-preferences {
+  display: grid;
+  gap: 24px;
+}
+
+.metronome-preferences small {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.metronome-preferences-label {
+  font-weight: 600;
+}
+
+.metronome-preferences-volume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.metronome-preferences-volume span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+.metronome-preferences-sound {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.metronome-preferences-sound .button {
+  min-height: calc(var(--control-size) + 8px);
+}
+
+@media (max-width: 760px) {
+  .metronome-preferences-sound {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,4 +1,11 @@
-import { ChevronsUpDown, CreditCard, ListMusic, LogOut, User as UserIcon } from 'lucide-react'
+import {
+  ChevronsUpDown,
+  CreditCard,
+  ListMusic,
+  LogOut,
+  SlidersHorizontal,
+  User as UserIcon,
+} from 'lucide-react'
 import { Link, Outlet } from 'react-router'
 import { Avatar } from '@/components/avatar'
 import { Button } from '@/components/button'
@@ -42,6 +49,12 @@ function UserMenu({ user }: { user: User }) {
         <Link to="/account">
           <UserIcon size={18} aria-hidden="true" />
           Minha conta
+        </Link>
+      </DropdownItem>
+      <DropdownItem asChild>
+        <Link to="/preferences">
+          <SlidersHorizontal size={18} aria-hidden="true" />
+          Preferências
         </Link>
       </DropdownItem>
       <DropdownItem asChild>

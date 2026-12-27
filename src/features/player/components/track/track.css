@@ -87,7 +87,7 @@
         padding: 2px 8px;
         border-radius: 6px;
         background: var(--on-color);
-        color: var(--text);
+        color: var(--on-dark);
         font-size: 12px;
         font-variant-numeric: tabular-nums;
         font-weight: 600;

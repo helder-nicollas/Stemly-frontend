@@ -4,9 +4,14 @@ import { Tooltip } from 'radix-ui'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import { getPreferences, subscribePreferences } from '@/shared/preferences'
 import { queryClient } from '@/shared/query-client'
+import { applyTheme } from '@/shared/theme'
 import { App } from './app'
 import './index.css'
+
+applyTheme(getPreferences().theme)
+subscribePreferences(() => applyTheme(getPreferences().theme))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

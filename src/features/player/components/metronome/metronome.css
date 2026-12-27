@@ -77,7 +77,7 @@
     height: 9px;
     border: 2px solid var(--raised);
     border-radius: 50%;
-    background: var(--other);
+    background: var(--success);
     content: "";
 }
 

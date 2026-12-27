@@ -35,7 +35,7 @@
   min-height: calc(var(--control-size) + 6px);
   padding: 0 20px;
   background: var(--text);
-  color: var(--on-color);
+  color: var(--on-text);
 }
 
 .button-quiet {
@@ -51,7 +51,7 @@
 .button-danger {
   padding: 0 16px;
   background: var(--danger-solid);
-  color: var(--text);
+  color: var(--on-dark);
 }
 
 .button-icon,
