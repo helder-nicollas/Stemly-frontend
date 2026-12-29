@@ -10,6 +10,8 @@ export const musicListSchema = z.array(
     duration_seconds: z.number(),
     created_at: z.string(),
     status: separationStatus.nullable(),
+    /** O motivo, só quando a separação falha. */
+    error_message: z.string().nullish(),
   }),
 )
 

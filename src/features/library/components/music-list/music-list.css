@@ -108,6 +108,13 @@ a.music svg {
   --status: var(--danger);
 }
 
+.music-error {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
 .music svg {
   grid-column: 3;
   grid-row: 1 / span 2;

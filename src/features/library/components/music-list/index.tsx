@@ -14,7 +14,7 @@ const STATUS: Record<SeparationStatus, string> = {
   queued: 'Na fila',
   processing: 'Separando…',
   completed: 'Pronta',
-  failed: 'Não deu certo. Envie de novo',
+  failed: 'Falhou',
 }
 
 const ORDERS: Record<MusicOrder, string> = {
@@ -71,6 +71,7 @@ function MusicRow({ music }: { music: MusicSummary }) {
           {STATUS[music.status]}
         </span>
       )}
+      {music.error_message && <span className="music-error">{music.error_message}</span>}
       {isReady && <ChevronRight size={22} aria-hidden="true" />}
     </>
   )
