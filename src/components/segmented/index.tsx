@@ -1,8 +1,14 @@
 import type { LucideIcon } from 'lucide-react'
-import { useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import './segmented.css'
 
-type Option<Value extends string> = { value: Value; label: string; icon?: LucideIcon }
+type Option<Value extends string> = {
+  value: Value
+  label: string
+  icon?: LucideIcon
+  /** Um desenho no lugar do texto, que continua como o nome da opção. */
+  content?: ReactNode
+}
 
 type Props<Value extends string> = {
   label: string
@@ -18,16 +24,17 @@ export function Segmented<Value extends string>({ label, options, value, onChang
     <fieldset className="segmented">
       <legend>{label}</legend>
       <div className="segmented-options">
-        {options.map(({ value: option, label: text, icon: Icon }) => (
-          <label key={option}>
+        {options.map(({ value: option, label: text, icon: Icon, content }) => (
+          <label key={option} title={content ? text : undefined}>
             <input
               type="radio"
               name={name}
+              aria-label={content ? text : undefined}
               checked={option === value}
               onChange={() => onChange(option)}
             />
             {Icon && <Icon size={18} aria-hidden="true" />}
-            {text}
+            {content ?? text}
           </label>
         ))}
       </div>

@@ -2,6 +2,15 @@ export const CLICK_SOUNDS = ['beep', 'wood', 'hat'] as const
 
 export type ClickSound = (typeof CLICK_SOUNDS)[number]
 
+export const CLICK_SOUND_NAMES: Record<ClickSound, string> = {
+  beep: 'Bipe',
+  wood: 'Madeira',
+  hat: 'Chimbal',
+}
+
+/** light é a subdivisão, mais fraca do que um tempo. */
+export type ClickStrength = 'strong' | 'normal' | 'light'
+
 export type ClickStyle = {
   sound: ClickSound
   /** O tempo 1 de cada compasso soa mais agudo e mais forte. */
@@ -24,6 +33,7 @@ const SAMPLE_RATE = 22050
 const CLICK_SECONDS = 0.04
 const DOWNBEAT_VOLUME = 1
 const BEAT_VOLUME = 0.65
+const SUBDIVISION_VOLUME = 0.3
 
 // Tons que não combinam entre si soam como metal.
 const METAL_RATIOS = [1, 1.34, 1.52, 1.87, 2.3]
@@ -61,10 +71,8 @@ export function createClickTrack(
   const buffer = context.createBuffer(1, Math.ceil(duration * SAMPLE_RATE), SAMPLE_RATE)
   const samples = buffer.getChannelData(0)
   const timbre = TIMBRES[sound]
-  const weak = renderClick(timbre, timbre.frequency, BEAT_VOLUME)
-  const strong = isDownbeatAccented
-    ? renderClick(timbre, timbre.downbeatFrequency, DOWNBEAT_VOLUME)
-    : weak
+  const weak = renderStrength(timbre, 'normal')
+  const strong = isDownbeatAccented ? renderStrength(timbre, 'strong') : weak
   const opensBar = new Set(downbeats)
 
   for (const beat of beats) {
@@ -74,6 +82,26 @@ export function createClickTrack(
     if (start < samples.length) samples.set(click.subarray(0, samples.length - start), start)
   }
   return buffer
+}
+
+/** Um clique só, para quem agenda cada um na hora, como o metrônomo sem música. */
+export function createClick(
+  context: BaseAudioContext,
+  sound: ClickSound,
+  strength: ClickStrength,
+): AudioBuffer {
+  const samples = renderStrength(TIMBRES[sound], strength)
+  const buffer = context.createBuffer(1, samples.length, SAMPLE_RATE)
+  buffer.getChannelData(0).set(samples)
+  return buffer
+}
+
+function renderStrength(timbre: Timbre, strength: ClickStrength): Float32Array {
+  if (strength === 'strong') {
+    return renderClick(timbre, timbre.downbeatFrequency, DOWNBEAT_VOLUME)
+  }
+  const volume = strength === 'normal' ? BEAT_VOLUME : SUBDIVISION_VOLUME
+  return renderClick(timbre, timbre.frequency, volume)
 }
 
 function renderClick({ wave, decay }: Timbre, frequency: number, volume: number): Float32Array {

@@ -4,6 +4,7 @@ import './slider.css'
 type Props = {
   label: string
   value: number
+  min?: number
   max: number
   step: number
   /** O valor em palavras, para leitores de tela. */
@@ -12,11 +13,12 @@ type Props = {
 }
 
 /** A cor vem do texto em volta. Setas mudam um passo, e Shift com setas muda dez. */
-export function Slider({ label, value, max, step, valueText, onChange }: Props) {
+export function Slider({ label, value, min = 0, max, step, valueText, onChange }: Props) {
   return (
     <RadixSlider.Root
       className="slider"
       value={[value]}
+      min={min}
       max={max}
       step={step}
       onValueChange={([next]) => onChange(next)}

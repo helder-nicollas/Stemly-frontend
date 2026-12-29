@@ -1,0 +1,63 @@
+.tempo-control {
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* A largura do número é fixa, para os botões não saírem do lugar ao passar de 99. */
+.tempo-value {
+    display: grid;
+    grid-template-columns: auto 230px auto;
+    align-items: center;
+    gap: 20px;
+}
+
+.tempo-value p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.tempo-value strong {
+    display: block;
+    color: var(--text);
+    font-size: 108px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.tempo-range {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.tempo-range > span[aria-hidden] {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 760px) {
+    .tempo-control {
+        gap: 12px;
+    }
+
+    .tempo-value {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .tempo-value strong {
+        font-size: 88px;
+    }
+}

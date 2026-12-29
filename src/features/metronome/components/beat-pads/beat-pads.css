@@ -1,0 +1,80 @@
+.beat-pads {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    text-align: center;
+}
+
+.beat-pads small {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.beat-pads-row {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 172px));
+    justify-content: center;
+    gap: 10px;
+}
+
+/* A altura do preenchimento mostra a força, para não depender só da cor. */
+.beat-pads button {
+    --fill: var(--raised-hover);
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    height: 104px;
+    padding: 0 0 12px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background: linear-gradient(to top, var(--fill) var(--level), var(--surface) var(--level))
+        border-box;
+    font-size: 20px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.beat-pads button[data-accent="strong"] {
+    --level: 100%;
+}
+
+.beat-pads button[data-accent="normal"] {
+    --level: 52%;
+}
+
+.beat-pads button[data-accent="mute"] {
+    border: 2px dashed var(--line-strong);
+    background: none;
+    color: var(--text-muted);
+}
+
+.beat-pads button[data-current] {
+    --fill: var(--drums);
+    border-color: var(--drums);
+    color: var(--on-color);
+}
+
+/* O tempo mudo também passa, só que sem preencher. */
+.beat-pads button[data-current][data-accent="mute"] {
+    color: var(--text);
+}
+
+@media (hover: hover) {
+    .beat-pads button:not([data-current]):hover {
+        border-color: var(--line-strong);
+    }
+}
+
+@media (max-width: 760px) {
+    .beat-pads-row {
+        grid-template-columns: repeat(var(--columns-small), minmax(0, 172px));
+        gap: 8px;
+    }
+
+    .beat-pads button {
+        height: 76px;
+    }
+}

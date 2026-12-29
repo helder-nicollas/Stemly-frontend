@@ -5,6 +5,7 @@ import { CheckEmailPage } from '@/features/check-email/check-email-page'
 import { ConfirmEmailPage } from '@/features/confirm-email/confirm-email-page'
 import { LibraryPage } from '@/features/library/library-page'
 import { LoginPage } from '@/features/login/login-page'
+import { MetronomePage } from '@/features/metronome/metronome-page'
 import { PlayerPage } from '@/features/player/player-page'
 import { PreferencesPage } from '@/features/preferences/preferences-page'
 import { SignupPage } from '@/features/signup/signup-page'
@@ -36,6 +37,7 @@ export function App() {
       <Route element={<Layout user={user} />}>
         <Route index element={<LibraryPage />} />
         <Route path="/musics/:musicId" element={<PlayerPage />} />
+        <Route path="/metronome" element={<MetronomePage />} />
         <Route path="/account" element={<AccountPage user={user} />} />
         <Route path="/preferences" element={<PreferencesPage />} />
         <Route path="/subscriptions" element={<SubscriptionsPage />} />

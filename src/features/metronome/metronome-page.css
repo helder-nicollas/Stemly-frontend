@@ -1,0 +1,66 @@
+.metronome-page {
+    display: grid;
+    justify-items: center;
+    gap: 28px;
+    width: 100%;
+    max-width: 768px;
+    margin: auto;
+    padding: 28px 24px;
+}
+
+.metronome-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.metronome-actions .button {
+    min-height: 52px;
+    border-radius: 26px;
+    font-size: 16px;
+    touch-action: manipulation;
+}
+
+.metronome-actions .button-primary {
+    min-width: 180px;
+}
+
+.metronome-actions .button-quiet {
+    padding: 0 20px;
+}
+
+.metronome-actions kbd {
+    font: inherit;
+    font-size: 12px;
+    opacity: 0.65;
+}
+
+/* Em um aparelho de toque, os atalhos do teclado só ocupariam espaço. */
+@media (pointer: coarse), (max-width: 760px) {
+    .metronome-actions kbd {
+        display: none;
+    }
+}
+
+/* Os botões ficam embaixo, perto do polegar, mesmo ao rolar a tela. */
+@media (max-width: 760px) {
+    .metronome-page {
+        gap: 18px;
+        margin: 0;
+        padding: 20px 16px 0;
+    }
+
+    .metronome-actions {
+        position: sticky;
+        z-index: 1;
+        bottom: 0;
+        order: 1;
+        width: 100%;
+        padding: 8px 0 16px;
+        background: var(--bg);
+    }
+
+    .metronome-actions .button-primary {
+        flex: 1;
+        min-width: 0;
+    }
+}

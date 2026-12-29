@@ -4,6 +4,7 @@ import { Segmented } from '@/components/segmented'
 import { Slider } from '@/components/slider'
 import { Switch } from '@/components/switch'
 import { usePreferences } from '@/hooks/use-preferences'
+import { CLICK_SOUND_NAMES, CLICK_SOUNDS } from '@/shared/click-track'
 import { changePreferences } from '@/shared/preferences'
 import { useClickPreview } from '../../hooks/use-click-preview'
 import './metronome-preferences.css'
@@ -32,11 +33,7 @@ export function MetronomePreferences() {
       <div className="metronome-preferences-sound">
         <Segmented
           label="Som do clique"
-          options={[
-            { value: 'beep', label: 'Bipe' },
-            { value: 'wood', label: 'Madeira' },
-            { value: 'hat', label: 'Chimbal' },
-          ]}
+          options={CLICK_SOUNDS.map((value) => ({ value, label: CLICK_SOUND_NAMES[value] }))}
           value={clickSound}
           onChange={(next) => changePreferences({ clickSound: next })}
         />

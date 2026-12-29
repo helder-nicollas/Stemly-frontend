@@ -3,6 +3,7 @@ import {
   CreditCard,
   ListMusic,
   LogOut,
+  Metronome,
   SlidersHorizontal,
   User as UserIcon,
 } from 'lucide-react'
@@ -18,6 +19,7 @@ import './layout.css'
 // Uma nova funcionalidade entra no menu com mais uma linha aqui.
 const FEATURES: SidebarItem[] = [
   { label: 'Suas músicas', to: '/', icon: ListMusic, childPaths: ['/musics/'] },
+  { label: 'Metrônomo', to: '/metronome', icon: Metronome },
 ]
 
 /** Cada tela traz o seu `PageHeader`, com o título e as ações dela. */

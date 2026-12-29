@@ -52,6 +52,7 @@ src/
     confirm-email/     página do link que confirma o cadastro
     library/           envio e lista de músicas
     login/             entrada na conta
+    metronome/         metrônomo solto, que funciona sem música
     player/            player com as faixas, a linha do tempo e o metrônomo
     preferences/       preferências do metrônomo e da aparência
     signup/            cadastro
@@ -113,7 +114,20 @@ Ficam no navegador, em `localStorage`, e não acompanham a pessoa em outro apare
 - **Tema:** claro, escuro (padrão) ou o do sistema. Um script no `index.html` aplica o tema
   salvo antes de a tela aparecer, para ela não piscar em outra cor.
 
-## Metrônomo
+## Metrônomo solto
+
+A tela `/metronome` toca o clique sem música, e tudo acontece no navegador. A última
+configuração fica em `localStorage`, separada das preferências do player.
+
+- **Precisão:** o `src/features/metronome/services/metronome-engine.ts` agenda cada clique com
+  uma folga curta, no relógio do áudio. Um `setTimeout` por clique atrasaria com a página
+  ocupada.
+- **Mudanças:** andamento, subdivisão e quantidade de tempos valem a partir do próximo tempo.
+- **Tempos:** de 1 a 12, sem fórmula de compasso. Cada um pode ser forte, normal ou mudo.
+  O mudo cala também as subdivisões dele.
+- **Atalhos:** espaço inicia e para, e T marca o andamento.
+
+## Metrônomo do player
 
 O clique só toca onde o andamento é fixo, como em uma gravação com click. Um clique
 fora do tempo atrapalha mais do que a falta dele.
