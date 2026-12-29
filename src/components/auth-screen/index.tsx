@@ -16,7 +16,14 @@ function bars(seed: number) {
   })
 }
 
-export function AuthScreen({ title, children }: { title: string; children: ReactNode }) {
+type Props = {
+  title: string
+  /** Uma explicação curta, abaixo do título. */
+  description?: ReactNode
+  children: ReactNode
+}
+
+export function AuthScreen({ title, description, children }: Props) {
   return (
     <main className="auth">
       <div className="auth-art" aria-hidden="true">
@@ -36,6 +43,7 @@ export function AuthScreen({ title, children }: { title: string; children: React
       <section className="auth-panel">
         <Logo />
         <h1>{title}</h1>
+        {description && <p className="auth-description">{description}</p>}
         {children}
       </section>
     </main>

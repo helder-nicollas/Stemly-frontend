@@ -48,6 +48,8 @@ src/
   shared/              acesso à API, sessão, schemas comuns e cache do React Query
   features/
     account/           minha conta
+    check-email/       aviso para abrir o e-mail, e o reenvio
+    confirm-email/     página do link que confirma o cadastro
     library/           envio e lista de músicas
     login/             entrada na conta
     player/            player com as faixas, a linha do tempo e o metrônomo
@@ -77,6 +79,18 @@ Dentro da feature, ele é relativo, como `../../utils/tempo`.
 
 Uma feature não importa de outra. O que serve a mais de uma vai para `src/components`,
 `src/hooks` ou `src/shared`.
+
+## Confirmação do cadastro
+
+| Rota | Envia | Recebe |
+|---|---|---|
+| `POST /auth/confirmation-email` | `email` | 202, mesmo se não houver o que enviar |
+| `POST /auth/confirm-email/check` | `token` | `email`, sem gastar o link |
+| `POST /auth/confirm-email` | `token`, `password` | 204, e grava o cookie de login |
+
+- **Login antes de confirmar:** 403, e a tela leva para "Confira seu e-mail".
+- **Link vencido ou usado:** 410, e a tela oferece um novo.
+- **O token** vem depois do `#` do endereço, parte que o navegador não envia ao servidor.
 
 ## Minha conta
 

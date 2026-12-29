@@ -1,0 +1,8 @@
+.check-email-resend {
+  margin-bottom: 28px;
+}
+
+.check-email-resend > p:first-child {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}

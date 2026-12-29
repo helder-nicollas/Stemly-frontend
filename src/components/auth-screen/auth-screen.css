@@ -28,6 +28,17 @@
   margin: 40px 0 28px;
 }
 
+.auth-description {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+}
+
+.auth-description strong {
+  color: var(--text);
+  /* Um e-mail comprido quebra em vez de sair da tela. */
+  overflow-wrap: anywhere;
+}
+
 .auth-panel form {
   display: grid;
   gap: 20px;

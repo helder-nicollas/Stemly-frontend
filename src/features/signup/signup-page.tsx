@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AuthScreen } from '@/components/auth-screen'
 import { Button } from '@/components/button'
 import { Input } from '@/components/input'
@@ -11,6 +11,7 @@ import { type SignupData, signupSchema } from './utils/schemas'
 
 export function SignupPage() {
   const signup = useSignup()
+  const navigate = useNavigate()
   const { register, handleSubmit, setError, formState } = useForm<SignupData>({
     resolver: zodResolver(signupSchema),
     defaultValues: { name: '', email: '', password: '' },
@@ -19,6 +20,7 @@ export function SignupPage() {
 
   const submit = handleSubmit((data) =>
     signup.mutate(data, {
+      onSuccess: () => navigate('/check-email', { state: { email: data.email, isSent: true } }),
       onError: (error) => applyApiError(error, setError, ['name', 'email', 'password']),
     }),
   )

@@ -1,16 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { AuthScreen } from '@/components/auth-screen'
 import { Button } from '@/components/button'
 import { Input } from '@/components/input'
 import { Message } from '@/components/message'
+import { ApiError } from '@/shared/api'
 import { applyApiError } from '@/shared/apply-api-error'
 import { useLogin } from './hooks/use-login'
 import { type LoginData, loginSchema } from './utils/schemas'
 
 export function LoginPage() {
   const login = useLogin()
+  const navigate = useNavigate()
   const { register, handleSubmit, setError, formState } = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
@@ -19,7 +21,14 @@ export function LoginPage() {
 
   const submit = handleSubmit((data) =>
     login.mutate(data, {
-      onError: (error) => applyApiError(error, setError, ['email', 'password']),
+      onError: (error) => {
+        // A senha está certa, mas falta confirmar o e-mail.
+        if (error instanceof ApiError && error.status === 403) {
+          navigate('/check-email', { state: { email: data.email, isSent: false } })
+          return
+        }
+        applyApiError(error, setError, ['email', 'password'])
+      },
     }),
   )
 

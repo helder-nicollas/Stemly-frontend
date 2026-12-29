@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { Message } from '@/components/message'
 import { AccountPage } from '@/features/account/account-page'
+import { CheckEmailPage } from '@/features/check-email/check-email-page'
+import { ConfirmEmailPage } from '@/features/confirm-email/confirm-email-page'
 import { LibraryPage } from '@/features/library/library-page'
 import { LoginPage } from '@/features/login/login-page'
 import { PlayerPage } from '@/features/player/player-page'
@@ -20,6 +22,8 @@ export function App() {
     return (
       <Routes>
         <Route path="/signup" element={<SignupPage />} />
+        <Route path="/check-email" element={<CheckEmailPage />} />
+        <Route path="/confirm-email" element={<ConfirmEmailPage />} />
         <Route path="*" element={<LoginPage />} />
       </Routes>
     )
@@ -27,6 +31,8 @@ export function App() {
 
   return (
     <Routes>
+      {/* Também com login: quem abre o link pode estar em outra conta neste navegador. */}
+      <Route path="/confirm-email" element={<ConfirmEmailPage />} />
       <Route element={<Layout user={user} />}>
         <Route index element={<LibraryPage />} />
         <Route path="/musics/:musicId" element={<PlayerPage />} />
