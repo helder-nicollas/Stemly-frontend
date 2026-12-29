@@ -8,15 +8,18 @@ import { Slider } from '@/components/slider'
 import { Switch } from '@/components/switch'
 import { formatDuration } from '@/helpers/format'
 import { getPreferences } from '@/shared/preferences'
-import { useChangeTimeSignature } from '../../hooks/use-music'
+import { useChangeBeatsPerBar } from '../../hooks/use-music'
 import type { StemPlayer } from '../../services/stem-player'
-import { type Music, TIME_SIGNATURES, type TimeSignature } from '../../utils/schemas'
+import type { Music } from '../../utils/schemas'
 import { findSection, type TempoSection } from '../../utils/tempo'
 import './metronome.css'
 
-const SIGNATURE_OPTIONS = Object.fromEntries(
-  TIME_SIGNATURES.map((signature) => [signature, signature]),
-) as Record<TimeSignature, string>
+// O mesmo limite da API. Com 1, todo clique é forte.
+const MAX_BEATS = 12
+
+const BEATS_OPTIONS = Object.fromEntries(
+  Array.from({ length: MAX_BEATS }, (_, i) => [i + 1, String(i + 1)]),
+) as Record<string, string>
 
 type Props = {
   player: StemPlayer
@@ -37,7 +40,9 @@ export function Metronome({ player, music, sections }: Props) {
 
   const current = useCurrentSection(player, sections)
   const tempo = current ? `${current.bpm} BPM` : 'BPM indefinido'
-  const summary = [music.time_signature, tempo].filter(Boolean).join(' · ')
+  const count = music.beats_per_bar
+  const beats = count && `${count} ${count === 1 ? 'tempo' : 'tempos'}`
+  const summary = [beats, tempo].filter(Boolean).join(' · ')
   const percent = `${Math.round(volume * 100)}%`
   const name = ['Metrônomo', music.beats?.length && summary, isOn && 'ligado']
     .filter(Boolean)
@@ -77,8 +82,8 @@ export function Metronome({ player, music, sections }: Props) {
             />
             <span aria-hidden="true">{percent}</span>
           </div>
-          {music.time_signature && (
-            <TimeSignatureSelect musicId={music.id} value={music.time_signature} />
+          {music.beats_per_bar && (
+            <BeatsPerBarSelect musicId={music.id} value={music.beats_per_bar} />
           )}
           <p className="metronome-note">O clique toca nestes trechos:</p>
           <ul className="metronome-sections">
@@ -105,16 +110,16 @@ export function Metronome({ player, music, sections }: Props) {
   )
 }
 
-/** A fórmula vem sugerida pela análise. Corrigir muda onde cai o clique forte. */
-function TimeSignatureSelect({ musicId, value }: { musicId: string; value: TimeSignature }) {
-  const change = useChangeTimeSignature(musicId)
+/** A quantidade vem sugerida pela análise. Corrigir muda onde cai o clique forte. */
+function BeatsPerBarSelect({ musicId, value }: { musicId: string; value: number }) {
+  const change = useChangeBeatsPerBar(musicId)
   return (
-    <div className="metronome-signature">
+    <div className="metronome-beats">
       <Select
-        label="Fórmula de compasso"
-        options={SIGNATURE_OPTIONS}
-        value={change.isPending ? change.variables : value}
-        onChange={(signature) => change.mutate(signature)}
+        label="Tempos por compasso"
+        options={BEATS_OPTIONS}
+        value={String(change.isPending ? change.variables : value)}
+        onChange={(beats) => change.mutate(Number(beats))}
       />
       {change.error && <Message>{change.error.message}</Message>}
     </div>

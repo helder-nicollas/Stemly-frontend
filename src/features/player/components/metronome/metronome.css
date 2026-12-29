@@ -11,14 +11,14 @@
     font-weight: 400;
 }
 
-.metronome-signature {
+.metronome-beats {
     display: grid;
     gap: 8px;
     margin: 4px 0 12px;
 }
 
 /* O rótulo fica à esquerda, para a caixa não crescer demais. */
-.metronome-signature .select {
+.metronome-beats .select {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
 }

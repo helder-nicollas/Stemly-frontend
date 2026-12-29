@@ -123,7 +123,7 @@ configuração fica em `localStorage`, separada das preferências do player.
   uma folga curta, no relógio do áudio. Um `setTimeout` por clique atrasaria com a página
   ocupada.
 - **Mudanças:** andamento, subdivisão e quantidade de tempos valem a partir do próximo tempo.
-- **Tempos:** de 1 a 12, sem fórmula de compasso. Cada um pode ser forte, normal ou mudo.
+- **Tempos:** de 1 a 12. Cada um pode ser forte, normal ou mudo.
   O mudo cala também as subdivisões dele.
 - **Atalhos:** espaço inicia e para, e T marca o andamento.
 
@@ -136,7 +136,7 @@ fora do tempo atrapalha mais do que a falta dele.
   Nas 128 primeiras, até 10% podem fugir. O trecho acaba após 8 batidas seguidas fora.
 - **Trecho solto:** o metrônomo fica mudo, e a tela mostra "BPM indefinido".
 - **Mudança de andamento:** cada trecho fixo tem o próprio BPM.
-- **Clique forte:** marca o tempo 1 e segue a fórmula de compasso escolhida. Dá para desligar
+- **Clique forte:** marca o tempo 1 e segue os tempos por compasso escolhidos. Dá para desligar
   nas preferências.
 - **Sons:** são gerados em `src/shared/click-track.ts`, sem arquivos de áudio.
 

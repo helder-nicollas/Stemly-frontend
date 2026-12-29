@@ -13,7 +13,7 @@ export type BarLayout = {
 
 // De quantos em quantos compassos desenhar. Cada passo cabe no seguinte, para um número
 // sempre cair sobre uma linha, e uma linha sobre um traço.
-const STEPS = [1, 2, 4, 8, 16, 32, 64]
+const STEPS = [1, 2, 4, 8, 16, 32, 64, 128, 256]
 // Distância mínima, em pixels, para o desenho não virar um borrão.
 const MIN_GAP = { ticks: 4, lines: 40, labels: 72 }
 
